@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
-import { uhQuestionsData, UHQuestion } from '../data/uhExerciseData';
+import { uhQuestionsData, uhPaket2QuestionsData, UHQuestion } from '../data/uhExerciseData';
 import { MathView } from './MathView';
 import { MathText } from './MathText';
 import { TanggaDiagramSvg } from './TanggaDiagramSvg';
@@ -22,11 +22,15 @@ import {
 } from 'lucide-react';
 
 export const UhSection: React.FC = () => {
+  const [activeUhPkg, setActiveUhPkg] = useState<'paket1' | 'paket2'>('paket1');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [checkedState, setCheckedState] = useState<Record<string, { answered: boolean; correct: boolean }>>({});
   const [openExplanations, setOpenExplanations] = useState<Record<string, boolean>>({});
   const [emptyWarnings, setEmptyWarnings] = useState<Record<string, boolean>>({});
+
+  const activeQuestions = activeUhPkg === 'paket1' ? uhQuestionsData : uhPaket2QuestionsData;
+  const activePkgLabel = activeUhPkg === 'paket1' ? 'Paket 1 (UH Utama)' : 'Paket 2 (UH Susulan)';
 
   const handleCheckQuestion = (q: UHQuestion) => {
     let correct = false;
@@ -83,18 +87,26 @@ export const UhSection: React.FC = () => {
   };
 
   const handleResetAll = () => {
-    if (window.confirm('Apakah kamu ingin mengosongkan semua jawaban dan mereset nilai Ulangan Harian ini?')) {
-      setCheckedState({});
-      setAnswers({});
-      setSelectedOptions({});
-      setOpenExplanations({});
-      setEmptyWarnings({});
+    if (window.confirm(`Apakah kamu ingin mengosongkan semua jawaban dan mereset nilai Ulangan Harian ${activePkgLabel} ini?`)) {
+      const ids = new Set(activeQuestions.map((q) => q.id));
+      const filterOut = <T,>(rec: Record<string, T>): Record<string, T> => {
+        const next: Record<string, T> = {};
+        for (const [k, v] of Object.entries(rec)) {
+          if (!ids.has(k)) next[k] = v;
+        }
+        return next;
+      };
+      setCheckedState(filterOut);
+      setAnswers(filterOut);
+      setSelectedOptions(filterOut);
+      setOpenExplanations(filterOut);
+      setEmptyWarnings(filterOut);
     }
   };
 
-  // Calculate scores
-  const wajibQuestions = uhQuestionsData.filter((q) => !q.isOptional);
-  const opsionalQuestions = uhQuestionsData.filter((q) => q.isOptional);
+  // Calculate scores for the active package
+  const wajibQuestions = activeQuestions.filter((q) => !q.isOptional);
+  const opsionalQuestions = activeQuestions.filter((q) => q.isOptional);
 
   const wajibScore = wajibQuestions.reduce((acc, q) => {
     return acc + (checkedState[q.id]?.correct ? q.points : 0);
@@ -106,6 +118,7 @@ export const UhSection: React.FC = () => {
 
   const totalScore = wajibScore + bonusScore;
   const isPassed = totalScore >= 75;
+  const hasActiveAnswers = activeQuestions.some((q) => checkedState[q.id]?.answered);
 
   const handleCelebration = () => {
     confetti({
@@ -122,7 +135,7 @@ export const UhSection: React.FC = () => {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/30 text-indigo-200 text-xs font-bold uppercase tracking-wider mb-3">
             <Trophy className="w-3.5 h-3.5" />
-            Evaluasi Resmi Bab 5
+            Evaluasi Resmi Bab 5 • {activePkgLabel}
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
             Ulangan Harian Persamaan Kuadrat
@@ -132,8 +145,43 @@ export const UhSection: React.FC = () => {
           </p>
         </div>
 
+        {/* Package Switcher (Paket 1 Utama vs Paket 2 Susulan) */}
+        <div
+          role="group"
+          aria-label="Pilih paket Ulangan Harian"
+          className="mt-5 flex flex-wrap items-center gap-3 pt-4 border-t border-indigo-800/60"
+        >
+          <button
+            type="button"
+            onClick={() => setActiveUhPkg('paket1')}
+            aria-pressed={activeUhPkg === 'paket1'}
+            className={`min-h-[44px] flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
+              activeUhPkg === 'paket1'
+                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400'
+                : 'bg-white/10 hover:bg-white/20 text-slate-200'
+            }`}
+          >
+            <Trophy className="w-4 h-4" />
+            Paket 1 — UH Utama (12 Soal)
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveUhPkg('paket2')}
+            aria-pressed={activeUhPkg === 'paket2'}
+            className={`min-h-[44px] flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
+              activeUhPkg === 'paket2'
+                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400'
+                : 'bg-white/10 hover:bg-white/20 text-slate-200'
+            }`}
+          >
+            <Sparkles className="w-4 h-4" />
+            Paket 2 — UH Susulan (12 Soal)
+          </button>
+        </div>
+
         {/* Live Scorecard Banner */}
-        <div className="mt-6 pt-6 border-t border-indigo-800/60 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="mt-5 pt-5 border-t border-indigo-800/60 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10">
             <div className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Soal Wajib (1-10)</div>
             <div className="text-xl sm:text-2xl font-black text-white mt-1">
@@ -175,14 +223,14 @@ export const UhSection: React.FC = () => {
         </div>
 
         {/* Reset All Button */}
-        {(totalScore > 0 || Object.keys(checkedState).length > 0) && (
+        {(totalScore > 0 || hasActiveAnswers) && (
           <div className="mt-4 pt-4 border-t border-indigo-800/40 flex justify-end">
             <button
               onClick={handleResetAll}
               className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-sm border border-white/20 transition-all active:scale-95 min-h-[44px]"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Reset Jawaban Ulangan</span>
+              <span>Reset Jawaban {activePkgLabel}</span>
             </button>
           </div>
         )}
@@ -192,30 +240,42 @@ export const UhSection: React.FC = () => {
       <div className="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900/60 flex items-start gap-4">
         <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
         <div className="text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 space-y-1">
-          <div className="font-bold text-sm sm:text-base">Ketentuan Pengerjaan Ulangan Harian:</div>
+          <div className="font-bold text-sm sm:text-base">
+            Ketentuan Pengerjaan Ulangan Harian ({activePkgLabel}):
+          </div>
           <p>
             1. Kerjakan <strong>Soal Wajib 1 s.d. 10</strong> terlebih dahulu. Setiap nomor bernilai 10 poin (total 100 poin).
           </p>
           <p>
             2. <strong>Soal 11 & 12 bersifat OPSIONAL</strong> dengan nilai masing-masing +5 poin bonus (total bonus +10 poin). Soal ini dapat menambah nilai portofolio atau mengompensasi kesalahan pada soal wajib.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-3">
             <a
-              href="./downloads/uh-soal.pdf"
-              download="uh-soal.pdf"
+              href={activeUhPkg === 'paket1' ? './downloads/uh-soal.pdf' : './downloads/uh-paket-2-soal.pdf'}
+              download={activeUhPkg === 'paket1' ? 'uh-soal.pdf' : 'uh-paket-2-soal.pdf'}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white shadow-sm transition-all"
             >
               <Download className="w-4 h-4" />
-              Unduh Soal Ulangan Harian No. 1–12 (PDF A4 • 3 Halaman)
+              {activeUhPkg === 'paket1'
+                ? 'Unduh Soal UH Paket 1 Utama (PDF A4 • 3 Halaman)'
+                : 'Unduh Soal UH Paket 2 Susulan (PDF A4 • 3 Halaman)'}
+            </a>
+            <a
+              href={activeUhPkg === 'paket1' ? './downloads/uh-paket-2-soal.pdf' : './downloads/uh-soal.pdf'}
+              download={activeUhPkg === 'paket1' ? 'uh-paket-2-soal.pdf' : 'uh-soal.pdf'}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:underline"
+            >
+              <Download className="w-3.5 h-3.5" />
+              {activeUhPkg === 'paket1' ? 'Unduh Paket 2 Susulan (PDF)' : 'Unduh Paket 1 Utama (PDF)'}
             </a>
           </div>
         </div>
       </div>
 
       {/* Questions List */}
-      <h2 className="sr-only">Daftar Soal Ulangan Harian</h2>
+      <h2 className="sr-only">Daftar Soal Ulangan Harian — {activePkgLabel}</h2>
       <div className="space-y-6">
-        {uhQuestionsData.map((q) => {
+        {activeQuestions.map((q) => {
           const state = checkedState[q.id];
           const isAnswered = state?.answered || false;
           const isCorrect = state?.correct || false;

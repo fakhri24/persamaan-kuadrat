@@ -372,6 +372,328 @@ export const uhQuestionsData: UHQuestion[] = [
 ];
 
 /* ==========================================================================
+   ULANGAN HARIAN PAKET 2 — SUSULAN (10 Wajib @ 10 Poin, 2 Opsional @ 5 Poin)
+   Variasi angka setara Paket 1, Pilihan Ganda 5 Opsi (A, B, C, D, E)
+   ========================================================================== */
+export const uhPaket2QuestionsData: UHQuestion[] = [
+  {
+    id: 'uh2-1',
+    number: 1,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Dasar',
+    categoryTag: 'Pemfaktoran',
+    question:
+      'Tentukan akar-akar dari persamaan kuadrat berikut menggunakan metode pemfaktoran!',
+    mathPrompt: 'x^2 - 2x - 15 = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '3 atau -5' },
+      { key: 'B', text: '-3 atau -5' },
+      { key: 'C', text: '-3 atau 5' },
+      { key: 'D', text: '3 atau 5' },
+      { key: 'E', text: '-5 atau 2' },
+    ],
+    correctAnswer: 'C',
+    acceptedAnswers: ['C', 'c'],
+    hint: 'Cari dua bilangan yang hasil kalinya $-15$ dan jumlahnya $-2$, yaitu $3$ dan $-5$.',
+    explanation:
+      'Cari dua bilangan dengan hasil kali $-15$ dan jumlah $-2$, yaitu $3$ dan $-5$:\n$$\\begin{aligned}\nx^2 - 2x - 15 &= 0 \\\\\n(x + 3)(x - 5) &= 0\n\\end{aligned}$$\nPembuat nol masing-masing faktor:\n$$\\begin{aligned}\nx + 3 &= 0 \\\\\nx_1 &= -3\n\\end{aligned}$$\natau\n$$\\begin{aligned}\nx - 5 &= 0 \\\\\nx_2 &= 5\n\\end{aligned}$$\n$$\\boxed{x_1 = -3 \\text{ atau } x_2 = 5}$$\nJawaban yang benar adalah C.',
+  },
+  {
+    id: 'uh2-2',
+    number: 2,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Dasar',
+    categoryTag: 'Rumus ABC / Kuadrat Sempurna',
+    question:
+      'Tentukan akar-akar dari persamaan kuadrat berikut dengan menggunakan rumus Al-Khawarizmi (ABC) atau melengkapkan kuadrat sempurna!',
+    mathPrompt: 'x^2 - 6x + 2 = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: 'x = 3 ± √7', math: 'x = 3 \\pm \\sqrt{7}' },
+      { key: 'B', text: 'x = -3 ± √7', math: 'x = -3 \\pm \\sqrt{7}' },
+      { key: 'C', text: 'x = 6 ± √28', math: 'x = 6 \\pm \\sqrt{28}' },
+      { key: 'D', text: 'x = 3 ± √11', math: 'x = 3 \\pm \\sqrt{11}' },
+      { key: 'E', text: 'x = -3 ± √11', math: 'x = -3 \\pm \\sqrt{11}' },
+    ],
+    correctAnswer: 'A',
+    acceptedAnswers: ['A', 'a'],
+    hint: 'Gunakan $(x - 3)^2 = 7$ atau rumus ABC $x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ dengan $a = 1$, $b = -6$, $c = 2$.',
+    explanation:
+      'Cara 1 — Melengkapkan kuadrat sempurna:\n$$\\begin{aligned}\nx^2 - 6x + 2 &= 0 \\\\\nx^2 - 6x &= -2 \\\\\nx^2 - 6x + (-3)^2 &= -2 + (-3)^2 \\\\\n(x - 3)^2 &= 7 \\\\\nx - 3 &= \\pm\\sqrt{7} \\\\\nx &= 3 \\pm \\sqrt{7}\n\\end{aligned}$$\n\nCara 2 — Rumus Al-Khawarizmi (ABC) dengan $a = 1$, $b = -6$, $c = 2$:\n$$\\begin{aligned}\nx_{1,2} &= \\frac{-(-6) \\pm \\sqrt{(-6)^2 - 4(1)(2)}}{2(1)} \\\\\n&= \\frac{6 \\pm \\sqrt{36 - 8}}{2} \\\\\n&= \\frac{6 \\pm \\sqrt{28}}{2} \\\\\n&= \\frac{6 \\pm 2\\sqrt{7}}{2} \\\\\n&= 3 \\pm \\sqrt{7}\n\\end{aligned}$$\n$$\\boxed{x = 3 \\pm \\sqrt{7}}$$\nJawaban yang benar adalah A.',
+  },
+  {
+    id: 'uh2-3',
+    number: 3,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Dasar',
+    categoryTag: 'Substitusi Solusi Akar',
+    question:
+      'Diketahui salah satu akar dari persamaan kuadrat berikut adalah $x = -2$. Tentukan nilai koefisien $b$!',
+    mathPrompt: '2x^2 + bx - 12 = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '-10' },
+      { key: 'B', text: '-2' },
+      { key: 'C', text: '2' },
+      { key: 'D', text: '4' },
+      { key: 'E', text: '10' },
+    ],
+    correctAnswer: 'B',
+    acceptedAnswers: ['B', 'b'],
+    hint: 'Substitusikan nilai $x = -2$ langsung ke dalam setiap variabel $x$ pada persamaan.',
+    explanation:
+      'Substitusikan $x = -2$ ke dalam persamaan:\n$$\\begin{aligned}\n2(-2)^2 + b(-2) - 12 &= 0 \\\\\n2(4) - 2b - 12 &= 0 \\\\\n8 - 2b - 12 &= 0 \\\\\n-2b - 4 &= 0 \\\\\n-2b &= 4 \\\\\nb &= -2\n\\end{aligned}$$\n$$\\boxed{b = -2}$$\nJawaban yang benar adalah B.',
+  },
+  {
+    id: 'uh2-4',
+    number: 4,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Standar TKA',
+    categoryTag: 'Diskriminan & Akar Kembar',
+    question:
+      'Tentukan nilai $p$ positif agar persamaan kuadrat berikut mempunyai dua akar riil kembar (sama)!',
+    mathPrompt: 'x^2 - px + (p + 8) = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '2' },
+      { key: 'B', text: '4' },
+      { key: 'C', text: '6' },
+      { key: 'D', text: '12' },
+      { key: 'E', text: '8' },
+    ],
+    correctAnswer: 'E',
+    acceptedAnswers: ['E', 'e'],
+    hint: 'Syarat dua akar kembar adalah $D = b^2 - 4ac = 0$.',
+    explanation:
+      'Identifikasi koefisien: $a = 1$, $b = -p$, dan $c = p + 8$. Syarat akar kembar ($D = 0$):\n$$\\begin{aligned}\nb^2 - 4ac &= 0 \\\\\n(-p)^2 - 4(1)(p + 8) &= 0 \\\\\np^2 - 4p - 32 &= 0 \\\\\n(p - 8)(p + 4) &= 0\n\\end{aligned}$$\nDiperoleh $p = 8$ atau $p = -4$. Karena diminta nilai positif:\n$$\\boxed{p = 8}$$\nJawaban yang benar adalah E.',
+  },
+  {
+    id: 'uh2-5',
+    number: 5,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Dasar',
+    categoryTag: 'Teorema Vieta Dasar',
+    question:
+      'Jika $x_1$ dan $x_2$ adalah akar-akar dari persamaan kuadrat berikut, tentukan nilai dari $4x_1 + 4x_2 + 2x_1x_2$!',
+    mathPrompt: '2x^2 - 6x + 7 = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '19' },
+      { key: 'B', text: '15' },
+      { key: 'C', text: '17' },
+      { key: 'D', text: '23' },
+      { key: 'E', text: '26' },
+    ],
+    correctAnswer: 'A',
+    acceptedAnswers: ['A', 'a'],
+    hint: 'Gunakan $x_1 + x_2 = -\\frac{b}{a}$ dan $x_1x_2 = \\frac{c}{a}$, lalu hitung $4(x_1 + x_2) + 2x_1x_2$.',
+    explanation:
+      'Berdasarkan Teorema Vieta:\n$$\\begin{aligned}\nx_1 + x_2 &= -\\frac{-6}{2} \\\\\n&= 3 \\\\\nx_1 x_2 &= \\frac{7}{2}\n\\end{aligned}$$\nSubstitusikan ke bentuk yang ditanyakan:\n$$\\begin{aligned}\n4x_1 + 4x_2 + 2x_1x_2 &= 4(x_1 + x_2) + 2(x_1x_2) \\\\\n&= 4(3) + 2\\left(\\frac{7}{2}\\right) \\\\\n&= 12 + 7 \\\\\n&= 19\n\\end{aligned}$$\n$$\\boxed{19}$$\nJawaban yang benar adalah A.',
+  },
+  {
+    id: 'uh2-6',
+    number: 6,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Standar TKA',
+    categoryTag: 'Bentuk Aljabar Simetris',
+    question:
+      'Persamaan kuadrat berikut mempunyai akar-akar $\\alpha$ dan $\\beta$. Hitunglah nilai dari $\\alpha^2 + \\beta^2$!',
+    mathPrompt: 'x^2 - 5x - 3 = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '19' },
+      { key: 'B', text: '22' },
+      { key: 'C', text: '28' },
+      { key: 'D', text: '31' },
+      { key: 'E', text: '34' },
+    ],
+    correctAnswer: 'D',
+    acceptedAnswers: ['D', 'd'],
+    hint: 'Gunakan identitas aljabar: $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$.',
+    explanation:
+      'Dari persamaan $x^2 - 5x - 3 = 0$, diperoleh:\n$$\\begin{aligned}\n\\alpha + \\beta &= 5 \\\\\n\\alpha\\beta &= -3\n\\end{aligned}$$\nGunakan identitas jumlah kuadrat akar:\n$$\\begin{aligned}\n\\alpha^2 + \\beta^2 &= (\\alpha + \\beta)^2 - 2\\alpha\\beta \\\\\n&= (5)^2 - 2(-3) \\\\\n&= 25 + 6 \\\\\n&= 31\n\\end{aligned}$$\n$$\\boxed{\\alpha^2 + \\beta^2 = 31}$$\nJawaban yang benar adalah D.',
+  },
+  {
+    id: 'uh2-7',
+    number: 7,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Standar TKA',
+    categoryTag: 'Stimulus Numerasi: Relasi Selisih Akar',
+    stimulus: {
+      tag: 'WACANA SOAL',
+      title: 'Zona Pantau Waktu Transit Drone Medis',
+      text: 'Sebuah drone otonom pengantar bantuan medis diterbangkan melewati jalur perbukitan. Sistem telemetri mendeteksi waktu tempuh $t$ (dalam detik) saat drone melintasi batas ketinggian zona kritis memenuhi persamaan kuadrat $t^2 - mt + 12 = 0$, dengan $m$ adalah parameter daya dorong mesin ($m > 0$). Radar mencatat drone memasuki dan meninggalkan zona tersebut pada waktu $t_1 = p$ dan $t_2 = q$ dengan selisih waktu transit $p - q = 4$ detik.',
+      source: 'Telemetri Sistem Navigasi Drone Cepat Tanggap',
+    },
+    question:
+      'Berdasarkan catatan telemetri radar di atas, tentukan nilai parameter daya dorong $m$ (dengan $m > 0$) yang memenuhi persamaan tersebut!',
+    mathPrompt: 't^2 - mt + 12 = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '6' },
+      { key: 'B', text: '8' },
+      { key: 'C', text: '10' },
+      { key: 'D', text: '12' },
+      { key: 'E', text: '14' },
+    ],
+    correctAnswer: 'B',
+    acceptedAnswers: ['B', 'b'],
+    hint: '$p + q = m$ dan $pq = 12$. Gunakan identitas selisih akar: $(p - q)^2 = (p + q)^2 - 4pq$.',
+    explanation:
+      'Berdasarkan Teorema Vieta pada $t^2 - mt + 12 = 0$:\n$$\\begin{aligned}\np + q &= m \\\\\npq &= 12\n\\end{aligned}$$\nGunakan hubungan kuadrat selisih akar:\n$$\\begin{aligned}\n(p - q)^2 &= (p + q)^2 - 4pq \\\\\n4^2 &= m^2 - 4(12) \\\\\n16 &= m^2 - 48 \\\\\nm^2 &= 16 + 48 \\\\\nm^2 &= 64 \\\\\nm &= \\pm 8\n\\end{aligned}$$\nKarena disyaratkan parameter $m > 0$:\n$$\\boxed{m = 8}$$\nJawaban yang benar adalah B.',
+  },
+  {
+    id: 'uh2-8',
+    number: 8,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Dasar',
+    categoryTag: 'Menyusun PK Baru',
+    question: 'Persamaan kuadrat yang mempunyai akar-akar berikut adalah...',
+    mathPrompt: 'x_1 = -6, \\quad x_2 = 2',
+    type: 'choice',
+    options: [
+      { key: 'A', text: 'x² - 4x - 12 = 0', math: 'x^2 - 4x - 12 = 0' },
+      { key: 'B', text: 'x² + 8x - 12 = 0', math: 'x^2 + 8x - 12 = 0' },
+      { key: 'C', text: 'x² - 8x + 12 = 0', math: 'x^2 - 8x + 12 = 0' },
+      { key: 'D', text: 'x² + 4x + 12 = 0', math: 'x^2 + 4x + 12 = 0' },
+      { key: 'E', text: 'x² + 4x - 12 = 0', math: 'x^2 + 4x - 12 = 0' },
+    ],
+    correctAnswer: 'E',
+    acceptedAnswers: ['E', 'e'],
+    hint: 'Gunakan $(x - x_1)(x - x_2) = 0$ atau $x^2 - (x_1 + x_2)x + x_1x_2 = 0$.',
+    explanation:
+      'Hitung jumlah dan hasil kali kedua akar:\n$$\\begin{aligned}\nx_1 + x_2 &= -6 + 2 \\\\\n&= -4 \\\\\nx_1 x_2 &= (-6)(2) \\\\\n&= -12\n\\end{aligned}$$\nSusun persamaan kuadrat baru:\n$$\\begin{aligned}\nx^2 - (x_1 + x_2)x + x_1 x_2 &= 0 \\\\\nx^2 - (-4)x + (-12) &= 0 \\\\\nx^2 + 4x - 12 &= 0\n\\end{aligned}$$\n$$\\boxed{x^2 + 4x - 12 = 0}$$\nJawaban yang benar adalah E.',
+  },
+  {
+    id: 'uh2-9',
+    number: 9,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Standar TKA',
+    categoryTag: 'Menyusun PK Berelasi Linear',
+    question:
+      'Akar-akar persamaan kuadrat berikut adalah $x_1$ dan $x_2$. Persamaan kuadrat baru yang akar-akarnya $(x_1 + 3)$ dan $(x_2 + 3)$ adalah...',
+    mathPrompt: 'x^2 - 2x - 5 = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: 'x² + 8x + 10 = 0', math: 'x^2 + 8x + 10 = 0' },
+      { key: 'B', text: 'x² - 8x - 10 = 0', math: 'x^2 - 8x - 10 = 0' },
+      { key: 'C', text: 'x² - 8x + 10 = 0', math: 'x^2 - 8x + 10 = 0' },
+      { key: 'D', text: 'x² - 8x + 16 = 0', math: 'x^2 - 8x + 16 = 0' },
+      { key: 'E', text: 'x² - 5x + 4 = 0', math: 'x^2 - 5x + 4 = 0' },
+    ],
+    correctAnswer: 'C',
+    acceptedAnswers: ['C', 'c'],
+    hint: 'Jumlah akar baru $= (x_1 + x_2) + 6$; hasil kali akar baru $= x_1x_2 + 3(x_1 + x_2) + 9$.',
+    explanation:
+      'Dari persamaan awal $x^2 - 2x - 5 = 0$, diperoleh:\n$$\\begin{aligned}\nx_1 + x_2 &= 2 \\\\\nx_1 x_2 &= -5\n\\end{aligned}$$\nMisalkan akar-akar baru adalah $\\alpha = x_1 + 3$ dan $\\beta = x_2 + 3$.\nJumlah akar baru:\n$$\\begin{aligned}\n\\alpha + \\beta &= (x_1 + 3) + (x_2 + 3) \\\\\n&= (x_1 + x_2) + 6 \\\\\n&= 2 + 6 \\\\\n&= 8\n\\end{aligned}$$\nHasil kali akar baru:\n$$\\begin{aligned}\n\\alpha\\beta &= (x_1 + 3)(x_2 + 3) \\\\\n&= x_1 x_2 + 3(x_1 + x_2) + 9 \\\\\n&= -5 + 3(2) + 9 \\\\\n&= -5 + 6 + 9 \\\\\n&= 10\n\\end{aligned}$$\nMaka persamaan kuadrat baru adalah:\n$$\\begin{aligned}\nx^2 - (\\alpha + \\beta)x + \\alpha\\beta &= 0 \\\\\nx^2 - 8x + 10 &= 0\n\\end{aligned}$$\n$$\\boxed{x^2 - 8x + 10 = 0}$$\nJawaban yang benar adalah C.',
+  },
+  {
+    id: 'uh2-10',
+    number: 10,
+    isOptional: false,
+    points: 10,
+    cognitiveLevel: 'Standar SNBT',
+    categoryTag: 'Stimulus Geometri & K3: Teorema Pythagoras',
+    stimulus: {
+      tag: 'WACANA SOAL',
+      title: 'Standar Penempatan Tangga Penyelamatan Gedung',
+      text: 'Dalam prosedur simulasi keselamatan darurat gedung, teknisi menyandarkan tangga darurat berjangkauan $15$ meter pada dinding vertikal. Agar tumpuan kokoh dan aman dinaiki, ketinggian ujung atas tangga di dinding ($t$) disyaratkan lebih tinggi $3$ meter dibanding jarak horizontal tapak kaki tangga ke dasar dinding ($x$). Posisi tangga, dinding, dan lantai datar membentuk segitiga siku-siku seperti tampak pada diagram teknis berikut.',
+      source: 'Panduan Operasional Teknis K3 & Evakuasi Bangunan',
+    },
+    diagramType: 'tangga',
+    diagramConfig: {
+      panjangTangga: '15 m',
+      tinggiLabel: 't',
+      jarakLabel: 'x',
+    },
+    question:
+      'Berdasarkan spesifikasi regulasi dan diagram teknis di atas, hitunglah tinggi tembok ($t$) yang dicapai oleh ujung tangga tersebut!',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '9 m' },
+      { key: 'B', text: '10 m' },
+      { key: 'C', text: '11 m' },
+      { key: 'D', text: '12 m' },
+      { key: 'E', text: '15 m' },
+    ],
+    correctAnswer: 'D',
+    acceptedAnswers: ['D', 'd'],
+    hint: 'Nyatakan $t = x + 3$, lalu terapkan teorema Pythagoras pada segitiga siku-siku untuk mencari $x$ positif.',
+    explanation:
+      'Misalkan jarak kaki tangga ke dinding adalah $x$ meter, maka tinggi tembok adalah $t = (x + 3)$ meter.\nBerdasarkan Teorema Pythagoras:\n$$\\begin{aligned}\nx^2 + (x + 3)^2 &= 15^2 \\\\\nx^2 + x^2 + 6x + 9 &= 225 \\\\\n2x^2 + 6x + 9 - 225 &= 0 \\\\\n2x^2 + 6x - 216 &= 0 \\\\\nx^2 + 3x - 108 &= 0 \\\\\n(x + 12)(x - 9) &= 0\n\\end{aligned}$$\nDiperoleh $x = -12$ (tidak memenuhi karena jarak harus positif) atau $x = 9$ meter.\nSubstitusikan $x = 9$ untuk memperoleh tinggi tembok:\n$$\\begin{aligned}\nt &= x + 3 \\\\\n&= 9 + 3 \\\\\n&= 12\\text{ meter}\n\\end{aligned}$$\n$$\\boxed{t = 12\\text{ meter}}$$\nJawaban yang benar adalah D.',
+  },
+  {
+    id: 'uh2-11',
+    number: 11,
+    isOptional: true,
+    points: 5,
+    cognitiveLevel: 'Problem Solving SNBT',
+    categoryTag: 'Sintesis Parameter & Akar',
+    question:
+      '[OPSIONAL/BONUS +5] Diketahui salah satu akar dari persamaan kuadrat berikut adalah $x_1 = 2$. Jika $x_2$ adalah akar lainnya, tentukan nilai dari $m^2 + x_2^2$!',
+    mathPrompt: '(m - 2)x^2 - (2m + 4)x + (3m + 4) = 0',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '20' },
+      { key: 'B', text: '32' },
+      { key: 'C', text: '36' },
+      { key: 'D', text: '40' },
+      { key: 'E', text: '45' },
+    ],
+    correctAnswer: 'B',
+    acceptedAnswers: ['B', 'b'],
+    hint: 'Substitusikan $x = 2$ ke dalam persamaan untuk menemukan nilai $m$, lalu masukkan kembali nilai $m$ guna menentukan akar kedua $x_2$.',
+    explanation:
+      'Langkah 1 — Substitusikan akar $x_1 = 2$ untuk menentukan nilai parameter $m$:\n$$\\begin{aligned}\n(m - 2)(2)^2 - (2m + 4)(2) + (3m + 4) &= 0 \\\\\n4(m - 2) - 2(2m + 4) + 3m + 4 &= 0 \\\\\n4m - 8 - 4m - 8 + 3m + 4 &= 0 \\\\\n3m - 12 &= 0 \\\\\n3m &= 12 \\\\\nm &= 4\n\\end{aligned}$$\nLangkah 2 — Substitusikan $m = 4$ ke persamaan kuadrat awal:\n$$\\begin{aligned}\n(4 - 2)x^2 - (2(4) + 4)x + (3(4) + 4) &= 0 \\\\\n2x^2 - 12x + 16 &= 0 \\\\\nx^2 - 6x + 8 &= 0 \\\\\n(x - 2)(x - 4) &= 0\n\\end{aligned}$$\nKarena $x_1 = 2$, maka akar lainnya adalah $x_2 = 4$.\nLangkah 3 — Hitung nilai $m^2 + x_2^2$:\n$$\\begin{aligned}\nm^2 + x_2^2 &= 4^2 + 4^2 \\\\\n&= 16 + 16 \\\\\n&= 32\n\\end{aligned}$$\n$$\\boxed{m^2 + x_2^2 = 32}$$\nJawaban yang benar adalah B.',
+  },
+  {
+    id: 'uh2-12',
+    number: 12,
+    isOptional: true,
+    points: 5,
+    cognitiveLevel: 'Problem Solving SNBT',
+    categoryTag: 'Pemodelan Geometri: Kolam & Jalan Setapak',
+    stimulus: {
+      tag: 'WACANA SOAL',
+      title: 'Konstruksi Jalur Pedestrian di Sekeliling Kolam Renang',
+      text: 'Sebuah kolam renang berbentuk persegi panjang memiliki luas permukaan air sebesar $120\\text{ m}^2$. Ukuran panjang kolam tersebut dirancang $2\\text{ meter}$ lebih dari lebarnya. Di sekeliling tepi luar kolam renang dibangun jalan setapak bertekstur paving dengan lebar seragam $2\\text{ meter}$ pada keempat sisinya seperti tampak pada gambar skema berikut.',
+      source: 'Dokumen Desain Lansekap Fasilitas Olahraga',
+    },
+    diagramType: 'kolam-jalan',
+    kolamJalanConfig: {
+      luasKolamLabel: '120 m²',
+      selisihLabel: '2 m',
+      lebarJalanLabel: '2 m',
+    },
+    question:
+      '[OPSIONAL/BONUS +5] Berdasarkan informasi dan skema di atas, hitunglah luas jalan setapak yang mengelilingi kolam renang tersebut!',
+    type: 'choice',
+    options: [
+      { key: 'A', text: '88 m²', math: '88\\text{ m}^2' },
+      { key: 'B', text: '96 m²', math: '96\\text{ m}^2' },
+      { key: 'C', text: '104 m²', math: '104\\text{ m}^2' },
+      { key: 'D', text: '112 m²', math: '112\\text{ m}^2' },
+      { key: 'E', text: '120 m²', math: '120\\text{ m}^2' },
+    ],
+    correctAnswer: 'C',
+    acceptedAnswers: ['C', 'c'],
+    hint: 'Misalkan lebar kolam $= l$ dan panjang kolam $= l + 2$. Cari nilai $l$ dan $p$ dari luas kolam $120\\text{ m}^2$, kemudian tambahkan $2 \\times 2\\text{ m}$ pada panjang dan lebar untuk mendapatkan ukuran luar.',
+    explanation:
+      'Langkah 1 — Misalkan lebar kolam $= l$ meter, maka panjang kolam $= (l + 2)$ meter. Gunakan luas kolam $= 120\\text{ m}^2$:\n$$\\begin{aligned}\nl(l + 2) &= 120 \\\\\nl^2 + 2l - 120 &= 0 \\\\\n(l + 12)(l - 10) &= 0\n\\end{aligned}$$\nKarena ukuran fisik harus bernilai positif, diperoleh lebar kolam $l = 10\\text{ m}$ dan panjang kolam:\n$$\\begin{aligned}\np &= l + 2 \\\\\n&= 10 + 2 \\\\\n&= 12\\text{ m}\n\\end{aligned}$$\nLangkah 2 — Karena jalan setapak selebar $2\\text{ m}$ mengelilingi keempat sisi kolam, ukuran luar total bertambah $2(2)\\text{ m} = 4\\text{ m}$:\n$$\\begin{aligned}\n\\text{Panjang luar} &= 12 + 2(2) \\\\\n&= 16\\text{ m} \\\\\n\\text{Lebar luar} &= 10 + 2(2) \\\\\n&= 14\\text{ m}\n\\end{aligned}$$\nLangkah 3 — Hitung luas jalan setapak:\n$$\\begin{aligned}\n\\text{Luas total luar} &= 16 \\times 14 \\\\\n&= 224\\text{ m}^2 \\\\\n\\text{Luas jalan setapak} &= \\text{Luas total luar} - \\text{Luas kolam} \\\\\n&= 224 - 120 \\\\\n&= 104\\text{ m}^2\n\\end{aligned}$$\n$$\\boxed{\\text{Luas jalan setapak} = 104\\text{ m}^2}$$\nJawaban yang benar adalah C.',
+  },
+];
+
+/* ==========================================================================
    PAKET A (Dikerjakan Bersama di Kelas - Guided Mode + Hint)
    Angka baru, tipe & tingkat kesulitan setara dengan Paket B.
    ========================================================================== */

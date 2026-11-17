@@ -18,15 +18,15 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import katex from 'katex';
 import { chromium } from 'playwright';
 
 const ROOT = process.cwd();
 const KATEX_DIST = path.join(ROOT, 'node_modules', 'katex', 'dist');
-const OUTPUT = path.join(ROOT, 'public', 'downloads', 'uh-soal.pdf');
-const SIDEQUEST_MIRROR = path.join(ROOT, 'public', 'downloads', 'sidequest-soal-11-12.pdf');
-const PREVIEW_DIR = path.join(ROOT, 'audit-results', 'uh-pdf');
+const DEFAULT_OUTPUT = path.join(ROOT, 'public', 'downloads', 'uh-soal.pdf');
+const DEFAULT_SIDEQUEST_MIRROR = path.join(ROOT, 'public', 'downloads', 'sidequest-soal-11-12.pdf');
+const DEFAULT_PREVIEW_DIR = path.join(ROOT, 'audit-results', 'uh-pdf');
 
 const escapeHtml = (value) =>
   String(value)
@@ -232,8 +232,8 @@ const poolPathSvg = (item) => {
   </div>`;
 };
 
-const buildQuestion = (item) => {
-  const custom = PDF_CUSTOM[item.number] || {};
+const buildQuestion = (item, pdfCustom) => {
+  const custom = pdfCustom[item.number] || {};
   const rawStem = custom.stem || (custom.stim ? '' : item.question);
   const cleanStem = rawStem.replace(/^\[OPSIONAL\/BONUS \+5\]\s*/i, '');
   const stim = custom.stim ? `<div class="stim">${richText(custom.stim)}</div>` : '';
@@ -275,10 +275,10 @@ const buildQuestion = (item) => {
   </div>`;
 };
 
-const buildRow = (item) => {
-  const minHeight = ROW_MIN_HEIGHT_MM[item.number] || 40;
+const buildRow = (item, pdfCustom, rowMinHeightMm) => {
+  const minHeight = rowMinHeightMm[item.number] || 40;
   return `<div class="row ${item.isOptional ? 'row-opt' : ''}" style="min-height: ${minHeight}mm;">
-    <div class="q-box">${buildQuestion(item)}</div>
+    <div class="q-box">${buildQuestion(item, pdfCustom)}</div>
     <div class="work-box"></div>
   </div>`;
 };
@@ -469,7 +469,7 @@ const css = `
   .katex-display { margin: .35em 0; }
 `;
 
-const compileData = async () => {
+const compileData = async (exportName = 'uhQuestionsData') => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uh-data-'));
   const tscBin = path.join(ROOT, 'node_modules', '.bin', 'tsc');
   execFileSync(
@@ -489,13 +489,25 @@ const compileData = async () => {
     { cwd: ROOT, stdio: 'inherit' }
   );
   const modulePath = path.join(tmpDir, 'uhExerciseData.js');
-  const { uhQuestionsData } = await import(pathToFileURL(modulePath).href);
+  const mod = await import(pathToFileURL(modulePath).href);
   fs.rmSync(tmpDir, { recursive: true, force: true });
-  return uhQuestionsData;
+  return mod[exportName];
 };
 
-const main = async () => {
-  const uhData = await compileData();
+export const generateUhPdf = async ({
+  exportName = 'uhQuestionsData',
+  pdfCustom = PDF_CUSTOM,
+  rowMinHeightMm = ROW_MIN_HEIGHT_MM,
+  output = DEFAULT_OUTPUT,
+  sidequestMirror = DEFAULT_SIDEQUEST_MIRROR,
+  previewDir = DEFAULT_PREVIEW_DIR,
+  kicker = 'Evaluasi Resmi Bab 5 • Matematika SMA Kelas X',
+  mainTitle = 'ULANGAN HARIAN — PERSAMAAN KUADRAT',
+  slimTitle = 'Ulangan Harian — Persamaan Kuadrat',
+  docTitle = 'Ulangan Harian — Soal Persamaan Kuadrat',
+  footerText = 'Ulangan Harian • Persamaan Kuadrat (Kolom kanan untuk langkah pengerjaan sistematis)',
+} = {}) => {
+  const uhData = await compileData(exportName);
   const ordered = [...uhData].sort((a, b) => a.number - b.number);
   if (ordered.length !== 12) {
     throw new Error(`UH harus berisi 12 soal (10 wajib + 2 opsional), ditemukan ${ordered.length}.`);
@@ -521,8 +533,8 @@ const main = async () => {
           ? `<div class="masthead">
               <div class="masthead-left">
                 <div>
-                  <div class="kicker">Evaluasi Resmi Bab 5 • Matematika SMA Kelas X</div>
-                  <h1>ULANGAN HARIAN — PERSAMAAN KUADRAT</h1>
+                  <div class="kicker">${escapeHtml(kicker)}</div>
+                  <h1>${escapeHtml(mainTitle)}</h1>
                   <div class="sub">10 Soal Wajib (100 Poin) + 2 Soal Opsional Bonus (+10 Poin) • Pilih satu jawaban yang paling tepat</div>
                 </div>
                 <div class="identity">
@@ -536,13 +548,13 @@ const main = async () => {
               </div>
             </div>`
           : `<div class="slim-head">
-              <span>Ulangan Harian — Persamaan Kuadrat</span>
+              <span>${escapeHtml(slimTitle)}</span>
               <span>Halaman ${pageIndex + 1} dari ${totalPages}</span>
             </div>`
       }
-      <div class="rows">${items.map(buildRow).join('')}</div>
+      <div class="rows">${items.map((item) => buildRow(item, pdfCustom, rowMinHeightMm)).join('')}</div>
       <div class="footer">
-        <span>Ulangan Harian • Persamaan Kuadrat (Kolom kanan untuk langkah pengerjaan sistematis)</span>
+        <span>${escapeHtml(footerText)}</span>
         <span>Halaman ${pageIndex + 1} dari ${totalPages}</span>
       </div>
     </div>`;
@@ -551,19 +563,31 @@ const main = async () => {
   <html lang="id">
     <head>
       <meta charset="utf-8" />
-      <title>Ulangan Harian — Soal Persamaan Kuadrat</title>
+      <title>${escapeHtml(docTitle)}</title>
       <style>${katexCss()}</style>
       <style>${css}</style>
     </head>
     <body>${pages.map(pageHtml).join('')}</body>
   </html>`;
 
-  const htmlPath = path.join(PREVIEW_DIR, 'uh.html');
-  fs.mkdirSync(PREVIEW_DIR, { recursive: true });
-  fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
+  const htmlPath = path.join(previewDir, 'uh.html');
+  fs.mkdirSync(previewDir, { recursive: true });
+  fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(htmlPath, html);
 
-  const browser = await chromium.launch();
+  const launchBrowser = async () => {
+    try {
+      return await chromium.launch();
+    } catch (err) {
+      const systemChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+      if (fs.existsSync(systemChrome)) {
+        return await chromium.launch({ executablePath: systemChrome, headless: true });
+      }
+      throw err;
+    }
+  };
+
+  const browser = await launchBrowser();
   const page = await browser.newPage();
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
@@ -597,7 +621,7 @@ const main = async () => {
   }
 
   await page.pdf({
-    path: OUTPUT,
+    path: output,
     format: 'A4',
     printBackground: true,
     preferCSSPageSize: true,
@@ -605,17 +629,21 @@ const main = async () => {
   });
   await browser.close();
 
-  // Salin juga ke sidequest-soal-11-12.pdf agar tetap sinkron 1 file
-  fs.copyFileSync(OUTPUT, SIDEQUEST_MIRROR);
+  // Salin juga ke sidequest mirror agar tetap sinkron 1 file
+  if (sidequestMirror) {
+    fs.copyFileSync(output, sidequestMirror);
+  }
 
-  execFileSync('pdfinfo', [OUTPUT], { stdio: 'inherit' });
-  execFileSync('pdftoppm', ['-png', '-r', '140', OUTPUT, path.join(PREVIEW_DIR, 'page')], {
+  execFileSync('pdfinfo', [output], { stdio: 'inherit' });
+  execFileSync('pdftoppm', ['-png', '-r', '140', output, path.join(previewDir, 'page')], {
     stdio: 'inherit',
   });
-  console.log(`✅ PDF UH written: ${OUTPUT}`);
+  console.log(`✅ PDF UH written: ${output}`);
 };
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  generateUhPdf().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
