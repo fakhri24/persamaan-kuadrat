@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "question": "1. Akar-akar persamaan kuadrat:",
+    "mathFormula": "x^2 - mx + 8 = 0 \\text{ adalah } p \\text{ dan } q. \\text{ Jika } p - q = 2, \\text{ maka nilai } m = \\dots",
+    "type": "text",
+    "correctAnswer": "6 atau -6",
+    "acceptedAnswers": ["6", "-6", "6 atau -6", "±6", "+-6", "6, -6", "-6, 6"],
+    "explanation": "Dari persamaan $x^2 - mx + 8 = 0$, diperoleh $p + q = m$ dan $pq = 8$.\nGunakan identitas aljabar $(p - q)^2 = (p + q)^2 - 4pq$:\n$$\\begin{aligned}\n2^2 &= m^2 - 4(8) \\\\\n4 &= m^2 - 32 \\\\\nm^2 &= 36 \\\\\nm &= \\pm 6\n\\end{aligned}$$\nJadi, nilai $m = 6$ atau $m = -6$."
+  },
+  {
+    "id": 2,
+    "question": "2. Jika akar-akar persamaan kuadrat",
+    "mathFormula": "2x^2 - 18x - d = 0 \\text{ adalah } x_1 \\text{ dan } x_2, \\text{ dimana } x_1^2 - x_2^2 = 27, \\text{ maka nilai } d = \\dots",
+    "type": "text",
+    "correctAnswer": "-36",
+    "acceptedAnswers": ["-36", "d = -36"],
+    "explanation": "Dari persamaan diperoleh $x_1 + x_2 = -\\frac{-18}{2} = 9$ dan $x_1 \\cdot x_2 = -\\frac{d}{2}$.\nDiketahui $x_1^2 - x_2^2 = (x_1 - x_2)(x_1 + x_2) = 27$:\n$$\\begin{aligned}\n(x_1 - x_2)(9) &= 27 \\\\\nx_1 - x_2 &= 3\n\\end{aligned}$$\nJumlahkan $x_1 + x_2 = 9$ dan $x_1 - x_2 = 3$ sehingga $2x_1 = 12$, diperoleh $x_1 = 6$ dan $x_2 = 3$.\n$$\\begin{aligned}\nx_1 \\cdot x_2 &= -\\frac{d}{2} \\\\\n6 \\cdot 3 &= -\\frac{d}{2} \\\\\n18 &= -\\frac{d}{2} \\\\\nd &= -36\n\\end{aligned}$$"
+  },
+  {
+    "id": 3,
+    "question": "3. Persamaan",
+    "mathFormula": "2x^2 + 8x - 1 = 0 \\text{ memiliki akar-akar } \\alpha \\text{ dan } \\beta. \\text{ Jika } \\alpha < \\beta, \\text{ maka nilai dari } \\frac{3\\alpha}{\\beta} + \\frac{3\\beta}{\\alpha} = \\dots",
+    "type": "text",
+    "correctAnswer": "-102",
+    "acceptedAnswers": ["-102"],
+    "explanation": "Dari persamaan diperoleh $\\alpha + \\beta = -\\frac{8}{2} = -4$ dan $\\alpha\\beta = -\\frac{1}{2}$:\n$$\\begin{aligned}\n\\frac{3\\alpha}{\\beta} + \\frac{3\\beta}{\\alpha} &= 3\\left(\\frac{\\alpha^2 + \\beta^2}{\\alpha\\beta}\\right) \\\\\n&= 3\\left(\\frac{(\\alpha+\\beta)^2 - 2\\alpha\\beta}{\\alpha\\beta}\\right) \\\\\n&= 3\\left(\\frac{(-4)^2 - 2(-\\frac{1}{2})}{-\\frac{1}{2}}\\right) \\\\\n&= 3\\left(\\frac{16 + 1}{-\\frac{1}{2}}\\right) \\\\\n&= 3(-34) \\\\\n&= -102\n\\end{aligned}$$"
+  },
+  {
+    "id": 4,
+    "question": "4. Jika Persamaan Kuadrat",
+    "mathFormula": "x^2 - 2x - 2q = 0 \\text{ mempunyai akar-akar } m \\text{ dan } n \\text{ serta diketahui nilai dari } m^2 + n^2 = 24, \\text{ maka nilai } q = \\dots",
+    "type": "text",
+    "correctAnswer": "5",
+    "acceptedAnswers": ["5", "q = 5"],
+    "explanation": "Dari persamaan diperoleh $m + n = 2$ dan $mn = -2q$:\n$$\\begin{aligned}\nm^2 + n^2 &= (m+n)^2 - 2mn \\\\\n24 &= 2^2 - 2(-2q) \\\\\n24 &= 4 + 4q \\\\\n4q &= 20 \\\\\nq &= 5\n\\end{aligned}$$"
+  },
+  {
+    "id": 5,
+    "question": "5. Akar-akar persamaan kuadrat",
+    "mathFormula": "x^2 - kx - 2x + 2k = 0 \\text{ adalah } x_1 \\text{ dan } x_2, \\text{ dimana } \\frac{x_1}{x_2} + \\frac{x_2}{x_1} = \\frac{5}{2}, \\text{ maka nilai } k = \\dots",
+    "type": "text",
+    "correctAnswer": "4 atau 1",
+    "acceptedAnswers": ["4 atau 1", "1 atau 4", "4, 1", "1, 4", "4", "1"],
+    "explanation": "Faktorkan persamaan $x^2 - (k+2)x + 2k = (x - k)(x - 2) = 0$, sehingga akarnya $x_1 = k$ dan $x_2 = 2$:\n$$\\begin{aligned}\n\\frac{k}{2} + \\frac{2}{k} &= \\frac{5}{2} \\\\\n\\frac{k^2 + 4}{2k} &= \\frac{5}{2} \\\\\nk^2 + 4 &= 5k \\\\\nk^2 - 5k + 4 &= 0 \\\\\n(k - 4)(k - 1) &= 0\n\\end{aligned}$$\nDiperoleh $k = 4$ atau $k = 1$."
+  },
+  {
+    "id": 6,
+    "question": "6. Diketahui akar-akar persamaan kuadrat",
+    "mathFormula": "2x^2 - (2 + a)x + 3 + a = 0 \\text{ adalah } x_1 \\text{ dan } x_2, \\text{ dimana } x_1^2 x_2 + x_2^2 x_1 = 5, \\text{ maka nilai dari } a = \\dots",
+    "type": "text",
+    "correctAnswer": "2 atau -7",
+    "acceptedAnswers": ["2 atau -7", "-7 atau 2", "2, -7", "-7, 2", "2", "-7"],
+    "explanation": "Diketahui $x_1^2 x_2 + x_2^2 x_1 = x_1 x_2 (x_1 + x_2) = 5$.\nDari persamaan diperoleh $x_1 + x_2 = \\frac{2+a}{2}$ dan $x_1 x_2 = \\frac{3+a}{2}$:\n$$\\begin{aligned}\n\\left(\\frac{3+a}{2}\\right)\\left(\\frac{2+a}{2}\\right) &= 5 \\\\\n(a+3)(a+2) &= 20 \\\\\na^2 + 5a + 6 &= 20 \\\\\na^2 + 5a - 14 &= 0 \\\\\n(a+7)(a-2) &= 0\n\\end{aligned}$$\nDiperoleh $a = 2$ atau $a = -7$."
+  },
+  {
+    "id": 7,
+    "question": "7. Akar-akar Persamaan Kuadrat",
+    "mathFormula": "x^2 - 2ax - 2x - 8 = 0 \\text{ adalah } x_1 \\text{ dan } x_2. \\text{ Jika nilai dari } x_1^3 x_2 + x_2^3 x_1 = -160, \\text{ maka nilai dari } a = \\dots",
+    "type": "text",
+    "correctAnswer": "0 atau -2",
+    "acceptedAnswers": ["0 atau -2", "-2 atau 0", "0, -2", "-2, 0", "0", "-2"],
+    "explanation": "Ubah menjadi $x^2 - 2(a+1)x - 8 = 0$, diperoleh $x_1 + x_2 = 2(a+1)$ dan $x_1 x_2 = -8$:\n$$\\begin{aligned}\nx_1 x_2(x_1^2 + x_2^2) &= -160 \\\\\n-8\\left[(2(a+1))^2 - 2(-8)\\right] &= -160 \\\\\n4(a+1)^2 + 16 &= 20 \\\\\n4(a+1)^2 &= 4 \\\\\n(a+1)^2 &= 1 \\\\\na + 1 &= \\pm 1\n\\end{aligned}$$\nDiperoleh $a = 0$ atau $a = -2$."
+  },
+  {
+    "id": 8,
+    "question": "8. Persamaan",
+    "mathFormula": "2x^2 - 3x - 9 = 0 \\text{ memiliki akar-akar } p \\text{ dan } q. \\text{ Nilai dari } \\frac{8p^2}{q} + \\frac{8q^2}{p} = \\dots",
+    "type": "text",
+    "correctAnswer": "-42",
+    "acceptedAnswers": ["-42"],
+    "explanation": "Dari persamaan diperoleh $p + q = \\frac{3}{2}$ dan $pq = -\\frac{9}{2}$.\nHitung terlebih dahulu $p^3 + q^3$:\n$$\\begin{aligned}\np^3 + q^3 &= (p+q)^3 - 3pq(p+q) \\\\\n&= \\left(\\frac{3}{2}\\right)^3 - 3\\left(-\\frac{9}{2}\\right)\\left(\\frac{3}{2}\\right) \\\\\n&= \\frac{27}{8} + \\frac{81}{4} \\\\\n&= \\frac{189}{8}\n\\end{aligned}$$\nSehingga:\n$$\\begin{aligned}\n\\frac{8p^2}{q} + \\frac{8q^2}{p} &= 8\\left(\\frac{p^3 + q^3}{pq}\\right) \\\\\n&= 8 \\cdot \\frac{189/8}{-9/2} \\\\\n&= 189 \\times \\left(-\\frac{2}{9}\\right) \\\\\n&= -42\n\\end{aligned}$$"
+  },
+  {
+    "id": 9,
+    "question": "9. Persamaan kuadrat yang akar-akarnya",
+    "mathFormula": "\\frac{1}{2+\\sqrt{3}} \\text{ dan } \\frac{1}{2-\\sqrt{3}} \\text{ adalah...}",
+    "type": "text",
+    "correctAnswer": "x^2 - 4x + 1 = 0",
+    "acceptedAnswers": ["x^2 - 4x + 1 = 0", "x^2-4x+1=0"],
+    "explanation": "Rasionalkan kedua akar:\n$$\\frac{1}{2+\\sqrt{3}} = 2 - \\sqrt{3} \\quad \\text{dan} \\quad \\frac{1}{2-\\sqrt{3}} = 2 + \\sqrt{3}$$\nJumlah akar $= (2 - \\sqrt{3}) + (2 + \\sqrt{3}) = 4$.\nHasil kali akar $= (2 - \\sqrt{3})(2 + \\sqrt{3}) = 4 - 3 = 1$.\nPersamaan kuadrat baru:\n$$x^2 - 4x + 1 = 0$$"
+  },
+  {
+    "id": 10,
+    "question": "10. Akar-akar persamaan",
+    "mathFormula": "x^2 + 4x - 1 = 0 \\text{ adalah } x_1 \\text{ dan } x_2. \\text{ Persamaan kuadrat baru yang akar-akarnya } (2x_1 + 3) \\text{ dan } (2x_2 + 3) \\text{ adalah...}",
+    "type": "text",
+    "correctAnswer": "x^2 + 2x - 19 = 0",
+    "acceptedAnswers": ["x^2 + 2x - 19 = 0", "x^2+2x-19=0"],
+    "explanation": "Dari persamaan awal diperoleh $x_1 + x_2 = -4$ dan $x_1 x_2 = -1$.\nJumlah akar baru:\n$$\\begin{aligned}\n(2x_1 + 3) + (2x_2 + 3) &= 2(x_1 + x_2) + 6 \\\\\n&= 2(-4) + 6 \\\\\n&= -2\n\\end{aligned}$$\nHasil kali akar baru:\n$$\\begin{aligned}\n(2x_1+3)(2x_2+3) &= 4x_1 x_2 + 6(x_1+x_2) + 9 \\\\\n&= 4(-1) + 6(-4) + 9 \\\\\n&= -19\n\\end{aligned}$$\nMaka persamaan kuadrat baru: $x^2 - (-2)x + (-19) = 0$, menjadi $x^2 + 2x - 19 = 0$."
+  },
+  {
+    "id": 11,
+    "question": "11. Akar-akar persamaan",
+    "mathFormula": "2x^2 + 4x - 2 = 0 \\text{ adalah } x_1 \\text{ dan } x_2. \\text{ Persamaan kuadrat baru yang akar-akarnya } (3x_1 + 1) \\text{ dan } (3x_2 + 1) \\text{ adalah...}",
+    "type": "text",
+    "correctAnswer": "x^2 + 4x - 14 = 0",
+    "acceptedAnswers": ["x^2 + 4x - 14 = 0", "x^2+4x-14=0", "2x^2 + 8x - 28 = 0"],
+    "explanation": "Bagi persamaan dengan $2$ menjadi $x^2 + 2x - 1 = 0$, diperoleh $x_1 + x_2 = -2$ dan $x_1 x_2 = -1$.\nJumlah akar baru: $3(x_1 + x_2) + 2 = 3(-2) + 2 = -4$.\nHasil kali akar baru: $9x_1 x_2 + 3(x_1+x_2) + 1 = 9(-1) + 3(-2) + 1 = -14$.\nPersamaan kuadrat baru:\n$$\\begin{aligned}\nx^2 - (-4)x - 14 &= 0 \\\\\nx^2 + 4x - 14 &= 0\n\\end{aligned}$$"
+  },
+  {
+    "id": 12,
+    "question": "12. Sebuah tangga yang panjangnya $15\\text{ m}$ disandarkan ke tembok sebuah rumah. Jika tinggi tembok lebih panjang $3\\text{ m}$ dibanding dengan jarak tembok terhadap kaki tangga, maka tinggi tembok rumah tersebut adalah...",
+    "type": "text",
+    "correctAnswer": "12 m",
+    "acceptedAnswers": ["12", "12 m", "12 meter"],
+    "explanation": "Misal jarak kaki tangga ke tembok $= x$ meter, maka tinggi tembok $= x + 3$ meter.\nDengan Teorema Pythagoras:\n$$\\begin{aligned}\nx^2 + (x + 3)^2 &= 15^2 \\\\\n2x^2 + 6x + 9 &= 225 \\\\\n2x^2 + 6x - 216 &= 0 \\\\\nx^2 + 3x - 108 &= 0 \\\\\n(x + 12)(x - 9) &= 0\n\\end{aligned}$$\nDipilih $x = 9\\text{ m}$, sehingga tinggi tembok rumah $= x + 3 = 9 + 3 = 12\\text{ m}$."
+  },
+  {
+    "id": 13,
+    "question": "13. Akar-akar persamaan",
+    "mathFormula": "x^2 - 2x - 4 = 0 \\text{ adalah } p \\text{ dan } q. \\text{ Persamaan kuadrat baru yang akar-akarnya } \\left(\\frac{1}{p^2} + \\frac{1}{q^2}\\right) \\text{ dan } (p^3 + q^3) \\text{ adalah...}",
+    "type": "text",
+    "correctAnswer": "4x^2 - 131x + 96 = 0",
+    "acceptedAnswers": ["4x^2 - 131x + 96 = 0", "4x^2-131x+96=0", "x^2 - 131/4 x + 24 = 0"],
+    "explanation": "Dari persamaan awal diperoleh $p + q = 2$ dan $pq = -4$.\nAkar pertama:\n$$\\frac{1}{p^2} + \\frac{1}{q^2} = \\frac{p^2 + q^2}{(pq)^2} = \\frac{2^2 - 2(-4)}{(-4)^2} = \\frac{12}{16} = \\frac{3}{4}$$\nAkar kedua:\n$$p^3 + q^3 = (p+q)^3 - 3pq(p+q) = 2^3 - 3(-4)(2) = 8 + 24 = 32$$\nJumlah akar $= \\frac{3}{4} + 32 = \\frac{131}{4}$ dan hasil kali $= \\frac{3}{4} \\cdot 32 = 24$.\n$$\\begin{aligned}\nx^2 - \\frac{131}{4}x + 24 &= 0 \\\\\n4x^2 - 131x + 96 &= 0\n\\end{aligned}$$"
+  },
+  {
+    "id": 14,
+    "question": "14. Di halaman depan rumah Zayn akan dibuat taman dengan luas $36\\text{ m}^2$, yang mana di sekelilingnya harus tersedia jalan dengan lebar sama. Jika luas lahan yang tersedia adalah $10\\text{ m} \\times 5\\text{ m}$, maka lebar jalan di sekeliling taman dan ukuran taman yang dapat dibuat adalah...",
+    "type": "text",
+    "correctAnswer": "0.5 m dan 9 m x 4 m",
+    "acceptedAnswers": ["0.5", "0.5 m", "0.5 m dan 9 m x 4 m", "lebar 0.5 m, taman 9 x 4", "9 x 4", "9x4"],
+    "explanation": "Misal lebar jalan $= x$ meter, maka dimensi taman adalah $(10 - 2x)$ dan $(5 - 2x)$:\n$$\\begin{aligned}\n(10 - 2x)(5 - 2x) &= 36 \\\\\n4x^2 - 30x + 50 &= 36 \\\\\n4x^2 - 30x + 14 &= 0 \\\\\n2x^2 - 15x + 7 &= 0 \\\\\n(2x - 1)(x - 7) &= 0\n\\end{aligned}$$\nKarena $x < 2{,}5$, dipilih $x = 0{,}5\\text{ m}$.\nUkuran taman: panjang $10 - 2(0{,}5) = 9\\text{ m}$ dan lebar $5 - 2(0{,}5) = 4\\text{ m}$."
+  },
+  {
+    "id": 15,
+    "question": "15. Di halaman sebuah gedung yang berukuran $80\\text{ m} \\times 60\\text{ m}$ akan dibuat taman yang luasnya satu per enam kali luas halaman gedung. Di sekeliling taman harus disediakan parkir yang lebarnya sama. Dengan demikian lebar parkir tersebut sama dengan ...",
+    "type": "text",
+    "correctAnswer": "20 m",
+    "acceptedAnswers": ["20", "20 m", "20 meter"],
+    "explanation": "Luas halaman gedung $= 80 \\times 60 = 4800\\text{ m}^2$, sehingga luas taman $= \\frac{1}{6} \\times 4800 = 800\\text{ m}^2$.\nMisal lebar area parkir $= x$ meter:\n$$\\begin{aligned}\n(80 - 2x)(60 - 2x) &= 800 \\\\\n4x^2 - 280x + 4800 &= 800 \\\\\n4x^2 - 280x + 4000 &= 0 \\\\\nx^2 - 70x + 1000 &= 0 \\\\\n(x - 20)(x - 50) &= 0\n\\end{aligned}$$\nKarena $2x < 60$ atau $x < 30$, maka lebar parkir $x = 20\\text{ m}$."
+  },
+  {
+    "id": 16,
+    "question": "16. Jika",
+    "mathFormula": "x^2 + x - 12 = 0 \\text{ dan } 2xy + y = 18, \\text{ maka nilai dari } x_1 + x_2 + y_1 \\cdot y_2 = \\dots",
+    "type": "text",
+    "correctAnswer": "-373/49",
+    "acceptedAnswers": ["-373/49", "-373 / 49"],
+    "explanation": "Faktorkan persamaan pertama: $(x + 4)(x - 3) = 0$, sehingga $x_1 = -4$, $x_2 = 3$, dan $x_1 + x_2 = -1$.\nDari $2xy + y = y(2x + 1) = 18$, diperoleh $y = \\frac{18}{2x + 1}$:\n$$\\begin{aligned}\ny_1 &= \\frac{18}{2(-4)+1} = -\\frac{18}{7} \\\\\ny_2 &= \\frac{18}{2(3)+1} = \\frac{18}{7} \\\\\ny_1 \\cdot y_2 &= \\left(-\\frac{18}{7}\\right)\\left(\\frac{18}{7}\\right) = -\\frac{324}{49} \\\\\nx_1 + x_2 + y_1 \\cdot y_2 &= -1 - \\frac{324}{49} = -\\frac{373}{49}\n\\end{aligned}$$"
+  },
+  {
+    "id": 17,
+    "question": "17. Jika $r$ dan $s$ adalah akar-akar persamaan $x^2 + bx + c = 0$, apakah $rs < 0$? Putuskan apakah dua pernyataan berikut cukup untuk menjawab pertanyaan!\n(1) $b < 0$\n(2) $c < 0$",
+    "type": "options",
+    "options": [
+      { "key": "A", "text": "Pernyataan (1) HANYA sudah cukup untuk menjawab pertanyaan tersebut, namun pernyataan (2) HANYA belum cukup." },
+      { "key": "B", "text": "Pernyataan (2) HANYA sudah cukup untuk menjawab pertanyaan tersebut, namun pernyataan (1) HANYA belum cukup." },
+      { "key": "C", "text": "KEDUA pernyataan tersebut cukup untuk menjawab pertanyaan tersebut." },
+      { "key": "D", "text": "SETIAP pernyataan cukup untuk menjawab pertanyaan." },
+      { "key": "E", "text": "KEDUA pernyataan tidak cukup untuk menjawab pertanyaan tersebut." }
+    ],
+    "correctAnswer": "B",
+    "acceptedAnswers": ["B"],
+    "explanation": "Hasil kali akar: $rs = \\frac{c}{a} = \\frac{c}{1} = c$. Pertanyaan \"Apakah $rs < 0$?\" ekuivalen dengan \"Apakah $c < 0$?\".\n- **Pernyataan (1):** $b < 0$ hanya memberi tahu $r + s = -b > 0$, tanpa kepastian tanda $c$. (TIDAK CUKUP)\n- **Pernyataan (2):** $c < 0$ secara langsung memastikan bahwa $rs = c < 0$ (terjawab PASTI YA). (SUDAH CUKUP)\n**Pilihan yang tepat adalah (B).**"
+  }
+]

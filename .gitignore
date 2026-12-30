@@ -26,6 +26,8 @@ dist-ssr
 
 # Test / audit artifacts
 audit-results/
+test-results/
+playwright-report/
 
 # Teacher-only answer keys & solutions
 teacher-only/

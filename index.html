@@ -1,21 +1,260 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Zero-Cache Headers for Immediate Updates -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <title>Bab 5: Persamaan Kuadrat | Matematika SMA Kelas X</title>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23286983'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%23faf4ed' font-family='sans-serif' font-weight='bold'>x²</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/katex/katex.min.css" />
+    <script defer src="./assets/katex/katex.min.js"></script>
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/layout.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <script type="module" src="./src/main.js"></script>
   </head>
-  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div class="app-shell" data-ui="app-shell" data-tab="materi">
+      <aside class="toc-sidebar" data-ui="toc-sidebar" data-state="open" aria-label="Daftar Isi Materi">
+        <div class="toc-head">
+          <span>Daftar Isi Materi</span>
+          <span class="pill-badge">Bab 5</span>
+        </div>
+        <nav class="toc-list" data-ref="toc-desktop-list" aria-label="Navigasi sub-bab"></nav>
+      </aside>
+
+      <main class="main-container">
+        <header class="topbar-wrap">
+          <div class="topbar-row">
+            <nav class="tablist" role="tablist" aria-label="Navigasi bab" data-ui="tablist">
+              <button
+                type="button"
+                id="tab-materi"
+                class="tab-btn"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-materi"
+                tabindex="0"
+                data-action="switch-tab"
+                data-tab="materi"
+                data-state="active"
+              >
+                Materi Supermath
+              </button>
+              <button
+                type="button"
+                id="tab-roadmap"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-roadmap"
+                tabindex="-1"
+                data-action="switch-tab"
+                data-tab="roadmap"
+                data-state="idle"
+              >
+                Alur 8 Pertemuan
+              </button>
+              <button
+                type="button"
+                id="tab-latihan"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-latihan"
+                tabindex="-1"
+                data-action="switch-tab"
+                data-tab="latihan"
+                data-state="idle"
+              >
+                Paket A &amp; B
+              </button>
+              <button
+                type="button"
+                id="tab-uh"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-uh"
+                tabindex="-1"
+                data-action="switch-tab"
+                data-tab="uh"
+                data-state="idle"
+              >
+                Ulangan Harian
+              </button>
+            </nav>
+
+            <div class="topbar-tools">
+              <button
+                type="button"
+                class="icon-btn toc-mobile-trigger"
+                data-ref="toc-mobile-btn"
+                data-action="open-toc-mobile"
+                data-state="visible"
+                aria-label="Buka Daftar Isi Materi"
+                title="Daftar Isi"
+              >
+                ☰
+              </button>
+              <button
+                type="button"
+                class="icon-btn"
+                data-ref="theme-toggle-btn"
+                data-action="toggle-theme"
+                aria-label="Ganti Mode Gelap atau Terang"
+                title="Ganti Tema"
+              >
+                ☾
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- TAB 1: MATERI SUPERMATH -->
+        <div id="panel-materi" role="tabpanel" aria-labelledby="tab-materi" data-ui="panel-materi" data-state="visible">
+          <section id="pengantar" class="section-block">
+            <div class="hero-card">
+              <img
+                src="./assets/images/courtyard-garden.jpg"
+                alt="Halaman dan Taman Rumah Real HD"
+                class="hero-img"
+              />
+              <div class="hero-overlay">
+                <span class="pill-badge" data-tone="banner">Matematika Umum Kelas X</span>
+                <h1 class="hero-title">BAB 5 PERSAMAAN KUADRAT</h1>
+                <p class="hero-subtitle">
+                  Aplikasi nyata persamaan kuadrat dalam kehidupan sehari-hari: menghitung luas taman rumah, gerak lintasan parabola, hingga optimasi teknologi.
+                </p>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <p>
+                Apakah kamu memiliki kebun atau taman di halaman rumah? Jika kamu mengetahui luas daerah kebun milikmu, serta diketahui pula hubungan antara panjang dan lebarnya, bisakah kamu mencari ukuran panjang dan lebarnya?
+              </p>
+              <p>
+                Sebuah bola jika dilemparkan ke atas dengan kecepatan tertentu, maka bola tersebut akan membentuk lintasan melengkung yang biasa disebut dengan parabola. Lintasan tersebut terbentuk dari mulai bola dilemparkan ke atas hingga kembali lagi ke tanah. Dari lintasan bola tersebut, apakah kamu dapat menghitung tinggi maksimum yang dicapai bola? Apakah kamu juga dapat menghitung waktu yang dibutuhkan bola untuk sampai ke tanah?
+              </p>
+              <p>
+                Ternyata kita bisa mengetahuinya dengan memanfaatkan konsep dari persamaan kuadrat dan fungsi kuadrat. Selain dua permasalahan tersebut, konsep fungsi kuadrat juga dapat digunakan untuk menentukan biaya produksi minimum, keuntungan maksimum, pengendalian mesin/robot, dan lain-lain.
+              </p>
+            </div>
+          </section>
+
+          <section id="peta-konsep" class="section-block">
+            <div class="surface-card">
+              <h2>Peta Konsep: Persamaan Kuadrat</h2>
+              <p>Klik salah satu kotak materi untuk langsung melompat ke bagian pembahasan terkait.</p>
+              <div class="peta-grid" data-ref="peta-konsep-grid"></div>
+            </div>
+          </section>
+
+          <div data-ref="materi-sections-root"></div>
+
+          <section id="evaluasi-5" class="section-block" data-ref="evaluation-root"></section>
+        </div>
+
+        <!-- TAB 2: ALUR 8 PERTEMUAN -->
+        <div id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" data-ui="panel-roadmap" data-state="hidden"></div>
+
+        <!-- TAB 3: PAKET A & B -->
+        <div id="panel-latihan" role="tabpanel" aria-labelledby="tab-latihan" data-ui="panel-latihan" data-state="hidden"></div>
+
+        <!-- TAB 4: ULANGAN HARIAN -->
+        <div id="panel-uh" role="tabpanel" aria-labelledby="tab-uh" data-ui="panel-uh" data-state="hidden"></div>
+
+        <footer class="site-footer">
+          <p>© Bab 5: Persamaan Kuadrat — Materi Pembelajaran Matematika SMA Kelas X</p>
+          <p>Modern Vanilla JS • Zero-Cache Enabled • Offline KaTeX Typography</p>
+        </footer>
+      </main>
+
+      <button
+        type="button"
+        class="scroll-top-btn"
+        data-ref="scroll-top-btn"
+        data-action="scroll-top"
+        data-state="hidden"
+        aria-label="Kembali ke Paling Atas"
+      >
+        ↑
+      </button>
+
+      <!-- Mobile ToC Drawer -->
+      <dialog class="modal-dialog" data-ui="toc-dialog" closedby="any" aria-labelledby="judul-toc-mobile">
+        <div class="dialog-inner">
+          <div class="dialog-head">
+            <h2 id="judul-toc-mobile">Navigasi Materi Bab 5</h2>
+            <form method="dialog">
+              <button type="submit" class="icon-btn" aria-label="Tutup Daftar Isi">✕</button>
+            </form>
+          </div>
+          <nav class="toc-list" data-ref="toc-mobile-list" aria-label="Daftar isi seluler"></nav>
+        </div>
+      </dialog>
+
+      <!-- Confirmation Modal for Resetting Paket / UH -->
+      <dialog class="modal-dialog" data-ui="reset-dialog" closedby="any" aria-labelledby="judul-reset-dialog">
+        <div class="dialog-inner">
+          <div class="dialog-head">
+            <h2 id="judul-reset-dialog">Konfirmasi Reset</h2>
+            <form method="dialog">
+              <button type="submit" class="icon-btn" aria-label="Tutup dialog reset">✕</button>
+            </form>
+          </div>
+          <p data-ref="reset-dialog-message"></p>
+          <form method="dialog" class="dialog-actions">
+            <button type="submit" class="btn">Batal</button>
+            <button type="button" class="btn" data-variant="danger" data-action="confirm-reset">
+              Ya, Reset Jawaban
+            </button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+
+    <!-- Reusable Templates -->
+    <template data-ui="toc-link-template">
+      <button type="button" class="toc-link" data-action="jump-anchor" data-state="idle">
+        <span data-ref="toc-label"></span>
+        <span class="pill-badge" data-ref="toc-badge" data-state="hidden"></span>
+      </button>
+    </template>
+
+    <template data-ui="example-card-template">
+      <article class="example-card">
+        <div class="example-label" data-ref="example-label"></div>
+        <div class="rich-math" data-ref="example-body"></div>
+      </article>
+    </template>
+
+    <template data-ui="option-row-template">
+      <label class="option-row" data-state="idle">
+        <input type="radio" />
+        <span class="option-key" data-ref="opt-key"></span>
+        <span class="rich-math" data-ref="opt-text"></span>
+      </label>
+    </template>
+
+    <template data-ui="checkbox-row-template">
+      <label class="option-row" data-state="idle">
+        <input type="checkbox" />
+        <span class="rich-math" data-ref="cb-text"></span>
+      </label>
+    </template>
   </body>
 </html>

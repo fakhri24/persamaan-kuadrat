@@ -470,28 +470,14 @@ const css = `
 `;
 
 const compileData = async (exportName = 'uhQuestionsData') => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uh-data-'));
-  const tscBin = path.join(ROOT, 'node_modules', '.bin', 'tsc');
-  execFileSync(
-    tscBin,
-    [
-      'src/data/uhExerciseData.ts',
-      '--outDir',
-      tmpDir,
-      '--module',
-      'esnext',
-      '--target',
-      'es2020',
-      '--skipLibCheck',
-      '--moduleResolution',
-      'node',
-    ],
-    { cwd: ROOT, stdio: 'inherit' }
-  );
-  const modulePath = path.join(tmpDir, 'uhExerciseData.js');
-  const mod = await import(pathToFileURL(modulePath).href);
-  fs.rmSync(tmpDir, { recursive: true, force: true });
-  return mod[exportName];
+  const payload = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/uh-exercises.json'), 'utf8'));
+  const map = {
+    uhQuestionsData: payload.uhPaket1,
+    uhPaket2QuestionsData: payload.uhPaket2,
+    paketAData: payload.paketA,
+    paketBData: payload.paketB,
+  };
+  return map[exportName];
 };
 
 export const generateUhPdf = async ({

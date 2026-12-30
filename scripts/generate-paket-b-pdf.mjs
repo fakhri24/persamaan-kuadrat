@@ -307,28 +307,8 @@ const css = `
 `;
 
 const compileData = async () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'paket-b-data-'));
-  const tscBin = path.join(ROOT, 'node_modules', '.bin', 'tsc');
-  execFileSync(
-    tscBin,
-    [
-      'src/data/uhExerciseData.ts',
-      '--outDir',
-      tmpDir,
-      '--module',
-      'esnext',
-      '--target',
-      'es2020',
-      '--skipLibCheck',
-      '--moduleResolution',
-      'node',
-    ],
-    { cwd: ROOT, stdio: 'inherit' }
-  );
-  const modulePath = path.join(tmpDir, 'uhExerciseData.js');
-  const { paketBData } = await import(pathToFileURL(modulePath).href);
-  fs.rmSync(tmpDir, { recursive: true, force: true });
-  return paketBData;
+  const payload = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/uh-exercises.json'), 'utf8'));
+  return payload.paketB;
 };
 
 const main = async () => {

@@ -187,50 +187,27 @@ const katexCss = () => {
 };
 
 const compileMandatoryData = async () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rem1-data-'));
-  try {
-    const tscBin = path.join(ROOT, 'node_modules', '.bin', 'tsc');
-    execFileSync(
-      tscBin,
-      [
-        'src/data/uhExerciseData.ts',
-        '--outDir',
-        tmpDir,
-        '--module',
-        'esnext',
-        '--target',
-        'es2020',
-        '--skipLibCheck',
-        '--moduleResolution',
-        'node',
-      ],
-      { cwd: ROOT, stdio: 'inherit' }
-    );
-    const modulePath = path.join(tmpDir, 'uhExerciseData.js');
-    const mod = await import(pathToFileURL(modulePath).href);
-    const rawList = mod.uhPaket2QuestionsData;
-    if (!Array.isArray(rawList)) {
-      throw new Error('uhPaket2QuestionsData tidak ditemukan atau bukan array.');
-    }
-    const ordered = [...rawList]
-      .filter((item) => !item.isOptional)
-      .sort((a, b) => a.number - b.number);
-
-    if (ordered.length !== 10) {
-      throw new Error(`Remedial 1 harus berisi tepat 10 soal wajib, ditemukan ${ordered.length}.`);
-    }
-    for (const item of ordered) {
-      if (item.type !== 'choice' || !Array.isArray(item.options) || item.options.length !== 5) {
-        throw new Error(`Soal No. ${item.number} harus bertipe PG dengan tepat 5 opsi (A-E).`);
-      }
-      if (!item.correctAnswer || !item.explanation) {
-        throw new Error(`Soal No. ${item.number} harus memiliki correctAnswer dan explanation.`);
-      }
-    }
-    return ordered;
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+  const payload = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/uh-exercises.json'), 'utf8'));
+  const rawList = payload.uhPaket2;
+  if (!Array.isArray(rawList)) {
+    throw new Error('uhPaket2 tidak ditemukan atau bukan array.');
   }
+  const ordered = [...rawList]
+    .filter((item) => !item.isOptional)
+    .sort((a, b) => a.number - b.number);
+
+  if (ordered.length !== 10) {
+    throw new Error(`Remedial 1 harus berisi tepat 10 soal wajib, ditemukan ${ordered.length}.`);
+  }
+  for (const item of ordered) {
+    if (item.type !== 'choice' || !Array.isArray(item.options) || item.options.length !== 5) {
+      throw new Error(`Soal No. ${item.number} harus bertipe PG dengan tepat 5 opsi (A-E).`);
+    }
+    if (!item.correctAnswer || !item.explanation) {
+      throw new Error(`Soal No. ${item.number} harus memiliki correctAnswer dan explanation.`);
+    }
+  }
+  return ordered;
 };
 
 const buildQuestionContent = (item, { showTag = false, highlightKey = false, svgSize } = {}) => {

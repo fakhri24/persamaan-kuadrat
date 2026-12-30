@@ -1,0 +1,381 @@
+{
+  "latihan51": [
+    {
+      "id": "latihan-5-1-1a",
+      "questType": "main",
+      "numberLabel": "1. a)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "x^2 - 16 = 0",
+      "type": "text",
+      "correctAnswer": "4 atau -4",
+      "acceptedAnswers": ["4 atau -4", "-4 atau 4", "4, -4", "-4, 4", "±4", "+-4"],
+      "explanation": "Gunakan bentuk selisih dua kuadrat $a^2 - b^2 = (a - b)(a + b)$:\n$$\\begin{aligned}\nx^2 - 4^2 &= 0 \\\\\n(x - 4)(x + 4) &= 0\n\\end{aligned}$$\nPembuat nol masing-masing faktor:\n$x - 4 = 0$ diperoleh $x_1 = 4$, atau $x + 4 = 0$ diperoleh $x_2 = -4$."
+    },
+    {
+      "id": "latihan-5-1-1b",
+      "questType": "main",
+      "numberLabel": "1. b)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "x^2 - 5x = 0",
+      "type": "text",
+      "correctAnswer": "0 atau 5",
+      "acceptedAnswers": ["0 atau 5", "5 atau 0", "0, 5", "5, 0"],
+      "explanation": "Faktorkan faktor persekutuan $x$:\n$$x(x - 5) = 0$$\nDiperoleh $x_1 = 0$, atau $x - 5 = 0$ sehingga $x_2 = 5$."
+    },
+    {
+      "id": "latihan-5-1-1c",
+      "questType": "main",
+      "numberLabel": "1. c)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "2x^2 + 8x = 0",
+      "type": "text",
+      "correctAnswer": "0 atau -4",
+      "acceptedAnswers": ["0 atau -4", "-4 atau 0", "0, -4", "-4, 0"],
+      "explanation": "Faktorkan faktor persekutuan $2x$:\n$$2x(x + 4) = 0$$\nDari $2x = 0$ diperoleh $x_1 = 0$, atau dari $x + 4 = 0$ diperoleh $x_2 = -4$."
+    },
+    {
+      "id": "latihan-5-1-1d",
+      "questType": "side",
+      "numberLabel": "1. d)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "3x^2 + 6x + 4 = 4 - 3x",
+      "type": "text",
+      "correctAnswer": "0 atau -3",
+      "acceptedAnswers": ["0 atau -3", "-3 atau 0", "0, -3", "-3, 0"],
+      "explanation": "Pindahkan semua suku ke ruas kiri ke dalam bentuk umum:\n$$\\begin{aligned}\n3x^2 + 6x + 4 - 4 + 3x &= 0 \\\\\n3x^2 + 9x &= 0 \\\\\n3x(x + 3) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = 0$ atau $x_2 = -3$."
+    },
+    {
+      "id": "latihan-5-1-1e",
+      "questType": "main",
+      "numberLabel": "1. e)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "x^2 - 7x + 10 = 0",
+      "type": "text",
+      "correctAnswer": "2 atau 5",
+      "acceptedAnswers": ["2 atau 5", "5 atau 2", "2, 5", "5, 2"],
+      "explanation": "Cari dua bilangan dengan hasil kali $10$ dan jumlah $-7$, yaitu $-2$ dan $-5$:\n$$\\begin{aligned}\n(x - 2)(x - 5) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = 2$ atau $x_2 = 5$."
+    },
+    {
+      "id": "latihan-5-1-1f",
+      "questType": "main",
+      "numberLabel": "1. f)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "x^2 - 6x - 16 = 0",
+      "type": "text",
+      "correctAnswer": "8 atau -2",
+      "acceptedAnswers": ["8 atau -2", "-2 atau 8", "8, -2", "-2, 8"],
+      "explanation": "Cari dua bilangan dengan hasil kali $-16$ dan jumlah $-6$, yaitu $-8$ dan $2$:\n$$\\begin{aligned}\n(x - 8)(x + 2) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = 8$ atau $x_2 = -2$."
+    },
+    {
+      "id": "latihan-5-1-1g",
+      "questType": "main",
+      "numberLabel": "1. g)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "x^2 + 10x + 24 = 0",
+      "type": "text",
+      "correctAnswer": "-4 atau -6",
+      "acceptedAnswers": ["-4 atau -6", "-6 atau -4", "-4, -6", "-6, -4"],
+      "explanation": "Cari dua bilangan dengan hasil kali $24$ dan jumlah $10$, yaitu $4$ dan $6$:\n$$\\begin{aligned}\n(x + 4)(x + 6) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = -4$ atau $x_2 = -6$."
+    },
+    {
+      "id": "latihan-5-1-1h",
+      "questType": "side",
+      "numberLabel": "1. h)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "x^2 + 7x - 60 = x + 12",
+      "type": "text",
+      "correctAnswer": "6 atau -12",
+      "acceptedAnswers": ["6 atau -12", "-12 atau 6", "6, -12", "-12, 6"],
+      "explanation": "Bawa ke bentuk umum $ax^2 + bx + c = 0$:\n$$\\begin{aligned}\nx^2 + 7x - 60 - x - 12 &= 0 \\\\\nx^2 + 6x - 72 &= 0 \\\\\n(x + 12)(x - 6) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = 6$ atau $x_2 = -12$."
+    },
+    {
+      "id": "latihan-5-1-1i",
+      "questType": "main",
+      "numberLabel": "1. i)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "2x^2 + 3x - 5 = 0",
+      "type": "text",
+      "correctAnswer": "1 atau -5/2",
+      "acceptedAnswers": ["1 atau -5/2", "-5/2 atau 1", "1, -5/2", "-2.5 atau 1", "1 atau -2.5"],
+      "explanation": "Diperoleh $a \\cdot c = 2(-5) = -10$ dan $b = 3$. Pasangan bilangannya adalah $5$ dan $-2$:\n$$\\begin{aligned}\n\\frac{1}{2}(2x - 2)(2x + 5) &= 0 \\\\\n(x - 1)(2x + 5) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = 1$ atau $x_2 = -\\frac{5}{2}$."
+    },
+    {
+      "id": "latihan-5-1-1j",
+      "questType": "main",
+      "numberLabel": "1. j)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "3x^2 - 4x - 4 = 0",
+      "type": "text",
+      "correctAnswer": "2 atau -2/3",
+      "acceptedAnswers": ["2 atau -2/3", "-2/3 atau 2", "2, -2/3", "-2/3, 2"],
+      "explanation": "Diperoleh $a \\cdot c = 3(-4) = -12$ dan $b = -4$. Pasangan bilangannya adalah $-6$ dan $2$:\n$$\\begin{aligned}\n\\frac{1}{3}(3x - 6)(3x + 2) &= 0 \\\\\n(x - 2)(3x + 2) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = 2$ atau $x_2 = -\\frac{2}{3}$."
+    },
+    {
+      "id": "latihan-5-1-1k",
+      "questType": "side",
+      "numberLabel": "1. k)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "4x^2 - 3x - 1 = 0",
+      "type": "text",
+      "correctAnswer": "1 atau -1/4",
+      "acceptedAnswers": ["1 atau -1/4", "-1/4 atau 1", "1, -1/4", "-0.25 atau 1", "1 atau -0.25"],
+      "explanation": "Diperoleh $a \\cdot c = 4(-1) = -4$ dan $b = -3$. Pasangan bilangannya adalah $-4$ dan $1$:\n$$\\begin{aligned}\n\\frac{1}{4}(4x - 4)(4x + 1) &= 0 \\\\\n(x - 1)(4x + 1) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = 1$ atau $x_2 = -\\frac{1}{4}$."
+    },
+    {
+      "id": "latihan-5-1-1l",
+      "questType": "side",
+      "numberLabel": "1. l)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan metode pemfaktoran!",
+      "mathQuestion": "6x^2 - 17x + 12 = 0",
+      "type": "text",
+      "correctAnswer": "4/3 atau 3/2",
+      "acceptedAnswers": ["4/3 atau 3/2", "3/2 atau 4/3", "4/3, 3/2", "1.5 atau 1.33"],
+      "explanation": "Diperoleh $a \\cdot c = 6 \\cdot 12 = 72$ dan $b = -17$. Pasangan bilangannya adalah $-9$ dan $-8$:\n$$\\begin{aligned}\n\\frac{1}{6}(6x - 9)(6x - 8) &= 0 \\\\\n\\frac{1}{3}(6x - 9) \\cdot \\frac{1}{2}(6x - 8) &= 0 \\\\\n(2x - 3)(3x - 4) &= 0\n\\end{aligned}$$\nDiperoleh $x_1 = \\frac{3}{2}$ atau $x_2 = \\frac{4}{3}$."
+    },
+    {
+      "id": "latihan-5-1-2a",
+      "questType": "main",
+      "numberLabel": "2. a)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan menggunakan rumus Al-Khawarizmi (rumus ABC) atau Melengkapkan kuadrat sempurna!",
+      "mathQuestion": "x^2 + x - 12 = 0",
+      "type": "text",
+      "correctAnswer": "3 atau -4",
+      "acceptedAnswers": ["3 atau -4", "-4 atau 3", "3, -4", "-4, 3"],
+      "explanation": "Diketahui $a = 1$, $b = 1$, dan $c = -12$:\n$$\\begin{aligned}\nx_{1,2} &= \\frac{-1 \\pm \\sqrt{1^2 - 4(1)(-12)}}{2(1)} \\\\\n&= \\frac{-1 \\pm \\sqrt{49}}{2} \\\\\n&= \\frac{-1 \\pm 7}{2}\n\\end{aligned}$$\nDiperoleh $x_1 = \\frac{-1 + 7}{2} = 3$ atau $x_2 = \\frac{-1 - 7}{2} = -4$."
+    },
+    {
+      "id": "latihan-5-1-2d",
+      "questType": "main",
+      "numberLabel": "2. d)",
+      "question": "Tentukan akar-akar persamaan kuadrat berikut dengan menggunakan rumus Al-Khawarizmi atau Melengkapkan kuadrat sempurna!",
+      "mathQuestion": "x^2 - 2x - 5 = 0",
+      "type": "text",
+      "correctAnswer": "1 ± √6",
+      "acceptedAnswers": ["1 +- √6", "1 ± √6", "1 + √6 atau 1 - √6", "1 + akar 6", "1 - akar 6"],
+      "explanation": "Dengan melengkapkan kuadrat sempurna:\n$$\\begin{aligned}\nx^2 - 2x &= 5 \\\\\n(x - 1)^2 - 1 &= 5 \\\\\n(x - 1)^2 &= 6 \\\\\nx - 1 &= \\pm\\sqrt{6} \\\\\nx_{1,2} &= 1 \\pm \\sqrt{6}\n\\end{aligned}$$"
+    },
+    {
+      "id": "latihan-5-1-3",
+      "questType": "side",
+      "numberLabel": "3.",
+      "question": "Dari sebuah toko buku, dijual buku pelajaran Matematika, Biologi, dan Ekonomi masing-masing dengan harga (dalam Rp/buku) $(2p + 1)$, $(p + 1)$, dan $(p + 3)$. Jika Fatimah membeli $3p$ buku Matematika, $(p + 7)$ buku Biologi, dan $(15 - 2p)$ buku Ekonomi, nyatakan suatu bentuk kuadrat untuk jumlah uang yang harus dibayar Fatimah...",
+      "type": "text",
+      "correctAnswer": "5p^2 + 20p + 52",
+      "acceptedAnswers": ["5p^2 + 20p + 52", "5p^2+20p+52", "5p^2 + 20p + 52 rupiah"],
+      "explanation": "Total biaya $= \\text{Buku Mat} + \\text{Buku Bio} + \\text{Buku Eko}$:\n$$\\begin{aligned}\n\\text{Total} &= 3p(2p + 1) + (p + 7)(p + 1) + (15 - 2p)(p + 3) \\\\\n&= (6p^2 + 3p) + (p^2 + 8p + 7) + (15p + 45 - 2p^2 - 6p) \\\\\n&= 6p^2 + 3p + p^2 + 8p + 7 - 2p^2 + 9p + 45 \\\\\n&= (6 + 1 - 2)p^2 + (3 + 8 + 9)p + (7 + 45) \\\\\n&= 5p^2 + 20p + 52\n\\end{aligned}$$"
+    },
+    {
+      "id": "latihan-5-1-4",
+      "questType": "side",
+      "numberLabel": "4.",
+      "question": "Jika",
+      "mathQuestion": "\\frac{4(2x-3)}{x-2} = x + \\frac{9}{x-2}, \\text{ maka nilai } x \\text{ adalah...}",
+      "type": "text",
+      "correctAnswer": "3 atau 7",
+      "acceptedAnswers": ["3 atau 7", "7 atau 3", "3, 7", "7, 3", "x = 3 atau x = 7", "3 dan 7"],
+      "explanation": "Kalikan kedua ruas dengan $(x - 2)$ dengan syarat $x \\neq 2$:\n$$\\begin{aligned}\n4(2x - 3) &= x(x - 2) + 9 \\\\\n8x - 12 &= x^2 - 2x + 9 \\\\\nx^2 - 10x + 21 &= 0 \\\\\n(x - 7)(x - 3) &= 0\n\\end{aligned}$$\nDiperoleh $x = 7$ atau $x = 3$. Keduanya memenuhi syarat $x \\neq 2$, sehingga nilai $x$ adalah $3$ atau $7$."
+    },
+    {
+      "id": "latihan-5-1-6",
+      "questType": "main",
+      "numberLabel": "6.",
+      "question": "Jika salah satu akar persamaan kuadrat",
+      "mathQuestion": "ax^2 - 3x + 7 = 0 \\text{ ialah } 2, \\text{ maka nilai } a = \\dots",
+      "type": "text",
+      "correctAnswer": "-1/4",
+      "acceptedAnswers": ["-1/4", "-0.25", "a = -1/4"],
+      "explanation": "Substitusikan nilai $x = 2$ ke dalam persamaan kuadrat:\n$$\\begin{aligned}\na(2)^2 - 3(2) + 7 &= 0 \\\\\n4a - 6 + 7 &= 0 \\\\\n4a + 1 &= 0 \\\\\na &= -\\frac{1}{4}\n\\end{aligned}$$"
+    },
+    {
+      "id": "latihan-5-1-7",
+      "questType": "side",
+      "numberLabel": "7.",
+      "question": "Jika salah satu akar persamaan kuadrat",
+      "mathQuestion": "(3 - m)x^2 - 2mx + 12 = 0 \\text{ adalah } 1. \\text{ Nilai akar pers. kuadrat yang lain adalah...}",
+      "type": "text",
+      "correctAnswer": "-6",
+      "acceptedAnswers": ["-6", "x = -6", "-6/1"],
+      "explanation": "Substitusikan $x = 1$ ke dalam persamaan:\n$$\\begin{aligned}\n(3 - m)(1)^2 - 2m(1) + 12 &= 0 \\\\\n3 - m - 2m + 12 &= 0 \\\\\n15 - 3m &= 0 \\\\\nm &= 5\n\\end{aligned}$$\nSubstitusi $m = 5$ ke persamaan awal lalu bagi kedua ruas dengan $-2$:\n$$\\begin{aligned}\n-2x^2 - 10x + 12 &= 0 \\\\\nx^2 + 5x - 6 &= 0 \\\\\n(x - 1)(x + 6) &= 0\n\\end{aligned}$$\nKarena akar pertama adalah $1$, maka akar lainnya adalah $x = -6$."
+    }
+  ],
+  "latihan52": [
+    {
+      "id": "latihan-5-2-1a",
+      "questType": "main",
+      "numberLabel": "1. a)",
+      "question": "Tentukan jenis-jenis akar persamaan kuadrat berikut beserta alasannya!",
+      "mathQuestion": "2x^2 + 3x - 11 = 0",
+      "type": "text",
+      "correctAnswer": "Riil berbeda",
+      "acceptedAnswers": ["riil berbeda", "real berlainan", "dua akar riil berbeda", "D > 0"],
+      "explanation": "Diketahui $a = 2$, $b = 3$, dan $c = -11$:\n$$\\begin{aligned}\nD &= b^2 - 4ac \\\\\n&= 3^2 - 4(2)(-11) \\\\\n&= 9 + 88 \\\\\n&= 97\n\\end{aligned}$$\nKarena $D = 97 > 0$, maka kedua akarnya **riil dan berlainan/berbeda**."
+    },
+    {
+      "id": "latihan-5-2-1b",
+      "questType": "main",
+      "numberLabel": "1. b)",
+      "question": "Tentukan jenis-jenis akar persamaan kuadrat berikut beserta alasannya!",
+      "mathQuestion": "3x^2 + 4x + 4 = 0",
+      "type": "text",
+      "correctAnswer": "Tidak riil / imajiner",
+      "acceptedAnswers": ["tidak riil", "imajiner", "tidak real", "D < 0"],
+      "explanation": "Diketahui $a = 3$, $b = 4$, dan $c = 4$:\n$$\\begin{aligned}\nD &= 4^2 - 4(3)(4) \\\\\n&= 16 - 48 \\\\\n&= -32\n\\end{aligned}$$\nKarena $D = -32 < 0$, maka akar-akarnya **tidak riil (imajiner)**."
+    },
+    {
+      "id": "latihan-5-2-1c",
+      "questType": "main",
+      "numberLabel": "1. c)",
+      "question": "Tentukan jenis-jenis akar persamaan kuadrat berikut beserta alasannya!",
+      "mathQuestion": "4x^2 - 16x + 16 = 0",
+      "type": "text",
+      "correctAnswer": "Riil kembar",
+      "acceptedAnswers": ["riil kembar", "real kembar", "akar kembar", "D = 0"],
+      "explanation": "Diketahui $a = 4$, $b = -16$, dan $c = 16$:\n$$\\begin{aligned}\nD &= (-16)^2 - 4(4)(16) \\\\\n&= 256 - 256 \\\\\n&= 0\n\\end{aligned}$$\nKarena $D = 0$, maka kedua akarnya **riil dan kembar/sama**."
+    },
+    {
+      "id": "latihan-5-2-4",
+      "questType": "main",
+      "numberLabel": "4.",
+      "question": "Persamaan kuadrat",
+      "mathQuestion": "kx^2 - kx + 3 = 0 \\text{ memiliki akar-akar riil kembar apabila nilai } k = \\dots",
+      "type": "text",
+      "correctAnswer": "12",
+      "acceptedAnswers": ["12", "k = 12"],
+      "explanation": "Syarat akar kembar: $D = 0$ dan $k \\neq 0$:\n$$\\begin{aligned}\n(-k)^2 - 4(k)(3) &= 0 \\\\\nk^2 - 12k &= 0 \\\\\nk(k - 12) &= 0\n\\end{aligned}$$\nKarena $k \\neq 0$ (sebagai koefisien $x^2$), maka nilai $k = 12$."
+    },
+    {
+      "id": "latihan-5-2-8",
+      "questType": "side",
+      "numberLabel": "8.",
+      "question": "Persamaan kuadrat",
+      "mathQuestion": "mx^2 + (m - 5)x - 20 = 0 \\text{ akar-akarnya saling berlawanan. Nilai } m = \\dots",
+      "type": "text",
+      "correctAnswer": "5",
+      "acceptedAnswers": ["5", "m = 5"],
+      "explanation": "Akar-akar saling berlawanan artinya $x_1 = -x_2$, sehingga $x_1 + x_2 = 0$:\n$$\\begin{aligned}\nx_1 + x_2 &= -\\frac{b}{a} \\\\\n-\\frac{m - 5}{m} &= 0 \\\\\nm - 5 &= 0 \\\\\nm &= 5\n\\end{aligned}$$"
+    }
+  ],
+  "latihan53": [
+    {
+      "id": "latihan-5-3-1",
+      "questType": "main",
+      "numberLabel": "1.",
+      "question": "Akar-akar Persamaan Kuadrat $2x^2 - 7x + 5 = 0$ adalah $x_1$ dan $x_2$. Jika $x_1 < x_2$, maka nilai dari",
+      "mathQuestion": "3x_1 + 3x_2 + x_1 x_2 = \\dots",
+      "type": "text",
+      "correctAnswer": "13",
+      "acceptedAnswers": ["13"],
+      "explanation": "Dari persamaan diperoleh $x_1 + x_2 = -\\frac{-7}{2} = \\frac{7}{2}$ dan $x_1 x_2 = \\frac{5}{2}$:\n$$\\begin{aligned}\n3x_1 + 3x_2 + x_1 x_2 &= 3(x_1 + x_2) + x_1 x_2 \\\\\n&= 3\\left(\\frac{7}{2}\\right) + \\frac{5}{2} \\\\\n&= \\frac{21 + 5}{2} \\\\\n&= \\frac{26}{2} \\\\\n&= 13\n\\end{aligned}$$"
+    },
+    {
+      "id": "latihan-5-3-2",
+      "questType": "main",
+      "numberLabel": "2.",
+      "question": "Jika Persamaan Kuadrat $ax^2 + 16x - 9 = 0$ mempunyai akar-akar $x_1$ dan $x_2$ dan nilai $x_1 + x_2 = 4$, maka nilai",
+      "mathQuestion": "a = \\dots",
+      "type": "text",
+      "correctAnswer": "-4",
+      "acceptedAnswers": ["-4", "a = -4"],
+      "explanation": "Gunakan rumus jumlah akar:\n$$\\begin{aligned}\nx_1 + x_2 &= -\\frac{b}{a} \\\\\n4 &= -\\frac{16}{a} \\\\\n4a &= -16 \\\\\na &= -4\n\\end{aligned}$$"
+    },
+    {
+      "id": "latihan-5-3-9",
+      "questType": "side",
+      "numberLabel": "9.",
+      "question": "Akar-akar Persamaan Kuadrat $x^2 - 5x + p = 0$ adalah $x_1$ dan $x_2$. Jika diketahui $x_1 - x_2 = 1$, maka nilai",
+      "mathQuestion": "p = \\dots",
+      "type": "text",
+      "correctAnswer": "6",
+      "acceptedAnswers": ["6", "p = 6"],
+      "explanation": "Diketahui $x_1 + x_2 = 5$ dan $x_1 - x_2 = 1$. Jumlahkan kedua persamaan:\n$$\\begin{aligned}\n2x_1 &= 6 \\\\\nx_1 &= 3\n\\end{aligned}$$\nSubstitusi ke $x_1 + x_2 = 5$ menghasilkan $x_2 = 2$.\nMaka nilai $p = x_1 \\cdot x_2 = 3 \\cdot 2 = 6$."
+    },
+    {
+      "id": "latihan-5-3-12",
+      "questType": "main",
+      "numberLabel": "12.",
+      "question": "Persamaan $x^2 - 8x - 4 = 0$ memiliki akar-akar $x_1$ dan $x_2$. Jika $x_1 < x_2$, maka nilai dari",
+      "mathQuestion": "x_1^2 + x_2^2 = \\dots",
+      "type": "text",
+      "correctAnswer": "72",
+      "acceptedAnswers": ["72"],
+      "explanation": "Dari persamaan diperoleh $x_1 + x_2 = 8$ dan $x_1 x_2 = -4$:\n$$\\begin{aligned}\nx_1^2 + x_2^2 &= (x_1 + x_2)^2 - 2x_1 x_2 \\\\\n&= 8^2 - 2(-4) \\\\\n&= 64 + 8 \\\\\n&= 72\n\\end{aligned}$$"
+    }
+  ],
+  "latihan54": [
+    {
+      "id": "latihan-5-4-1",
+      "questType": "main",
+      "numberLabel": "1.",
+      "question": "Persamaan kuadrat yang mempunyai akar-akar $-3$ dan $4$ adalah...",
+      "type": "text",
+      "correctAnswer": "x^2 - x - 12 = 0",
+      "acceptedAnswers": ["x^2 - x - 12 = 0", "x^2-x-12=0"],
+      "explanation": "Gunakan rumus perkalian faktor $(x - x_1)(x - x_2) = 0$:\n$$\\begin{aligned}\n(x - (-3))(x - 4) &= 0 \\\\\n(x + 3)(x - 4) &= 0 \\\\\nx^2 - x - 12 &= 0\n\\end{aligned}$$"
+    },
+    {
+      "id": "latihan-5-4-3",
+      "questType": "main",
+      "numberLabel": "3.",
+      "question": "Jika $x_1$ dan $x_2$ adalah akar-akar persamaan kuadrat $x^2 - 3x + 1 = 0$ maka persamaan kuadrat yang akar-akarnya",
+      "mathQuestion": "x_1 + \\frac{1}{x_1} \\text{ dan } x_2 + \\frac{1}{x_2} \\text{ adalah...}",
+      "type": "options",
+      "options": [
+        { "key": "A", "text": "", "math": "x^2 + 9x - 6 = 0" },
+        { "key": "B", "text": "", "math": "x^2 - 6x - 6 = 0" },
+        { "key": "C", "text": "", "math": "x^2 - 6x + 9 = 0" },
+        { "key": "D", "text": "", "math": "x^2 + 6x + 9 = 0" },
+        { "key": "E", "text": "", "math": "x^2 - 6x - 9 = 0" }
+      ],
+      "correctAnswer": "C",
+      "acceptedAnswers": ["C"],
+      "explanation": "Dari persamaan diperoleh $x_1 + x_2 = 3$ dan $x_1 x_2 = 1$.\nKarena $x_1 x_2 = 1$, berlaku $\\frac{1}{x_1} = x_2$ dan $\\frac{1}{x_2} = x_1$.\nMaka akar pertama $= x_1 + x_2 = 3$, dan akar kedua $= x_2 + x_1 = 3$.\nPersamaan kuadrat dengan akar kembar $3$ dan $3$:\n$$\\begin{aligned}\n(x - 3)(x - 3) &= 0 \\\\\nx^2 - 6x + 9 &= 0\n\\end{aligned}$$\n**Pilihan yang benar: C.**"
+    },
+    {
+      "id": "latihan-5-4-7",
+      "questType": "side",
+      "numberLabel": "7.",
+      "question": "Pernyataan berikut berhubungan dengan persamaan kuadrat. Berilah tanda \"✓\" pada pernyataan yang benar:",
+      "type": "checkboxes",
+      "checkboxItems": [
+        { "id": "c1", "text": "Jika $D > 0$, maka persamaan kuadrat tidak memiliki akar riil.", "isCorrect": false },
+        { "id": "c2", "text": "Persamaan $x^2 - 4 = 0$ memiliki dua akar yang kembar.", "isCorrect": false },
+        { "id": "c3", "text": "Hasil kali akar-akar persamaan $x^2 - 3x - 2 = 0$ adalah $2$.", "isCorrect": false },
+        { "id": "c4", "text": "Akar-akar dari persamaan $2x^2 + 3x - 2 = 0$ adalah $-2$ dan $\\frac{1}{2}$.", "isCorrect": true },
+        { "id": "c5", "text": "Jika $D = 0$, maka persamaan kuadrat memiliki dua akar yang sama.", "isCorrect": true }
+      ],
+      "explanation": "- Pernyataan 1: *Salah* (Jika $D > 0$, akarnya riil berbeda).\n- Pernyataan 2: *Salah* ($x^2 - 4 = 0$ memiliki akar $2$ dan $-2$, bukan kembar).\n- Pernyataan 3: *Salah* ($x_1 x_2 = \\frac{c}{a} = -2$, bukan $2$).\n- Pernyataan 4: **Benar** ($(2x - 1)(x + 2) = 0$ memberi $x = \\frac{1}{2}$ atau $x = -2$).\n- Pernyataan 5: **Benar** (Jika $D = 0$, akarnya riil kembar/sama)."
+    }
+  ],
+  "latihan55": [
+    {
+      "id": "latihan-5-5-1",
+      "questType": "main",
+      "numberLabel": "1.",
+      "question": "Bintang memiliki sebidang kebun yang berbentuk persegi panjang. Jika lebar kebun $3\\text{ m}$ kurangnya dari panjangnya dan luas kebun tersebut $28\\text{ m}^2$, maka ukuran panjang kebun tersebut sebenarnya adalah...",
+      "type": "text",
+      "correctAnswer": "7 m",
+      "acceptedAnswers": ["7", "7 m", "7 meter", "p = 7"],
+      "explanation": "Misalkan panjang kebun $= p$, maka lebar kebun $= p - 3$:\n$$\\begin{aligned}\np(p - 3) &= 28 \\\\\np^2 - 3p - 28 &= 0 \\\\\n(p - 7)(p + 4) &= 0\n\\end{aligned}$$\nDiperoleh $p = 7$ atau $p = -4$. Karena panjang harus bernilai positif, maka panjang kebun sebenarnya adalah **7 m**."
+    },
+    {
+      "id": "latihan-5-5-2",
+      "questType": "main",
+      "numberLabel": "2.",
+      "question": "Sebuah tangga yang panjangnya $13\\text{ m}$ disandarkan ke tembok sebuah rumah. Jika tinggi tembok lebih panjang $7\\text{ m}$ dibanding dengan jarak tembok terhadap kaki tangga, maka tinggi tembok rumah tersebut adalah...",
+      "type": "text",
+      "correctAnswer": "12 m",
+      "acceptedAnswers": ["12", "12 m", "12 meter", "tinggi 12 m"],
+      "explanation": "Misalkan jarak kaki tangga ke tembok $= x$ meter, maka tinggi tembok $= x + 7$ meter.\nBerdasarkan Teorema Pythagoras:\n$$\\begin{aligned}\nx^2 + (x + 7)^2 &= 13^2 \\\\\nx^2 + x^2 + 14x + 49 &= 169 \\\\\n2x^2 + 14x - 120 &= 0 \\\\\nx^2 + 7x - 60 &= 0 \\\\\n(x + 12)(x - 5) &= 0\n\\end{aligned}$$\nKarena jarak bernilai positif, dipilih $x = 5\\text{ m}$.\nTinggi tembok $= x + 7 = 5 + 7 = 12\\text{ m}$."
+    },
+    {
+      "id": "latihan-5-5-3",
+      "questType": "side",
+      "numberLabel": "3.",
+      "question": "Suatu area berbentuk persegi panjang, di tengahnya terdapat kolam renang berbentuk persegi panjang yang luasnya $180\\text{ m}^2$. Selisih panjang dan lebar kolam adalah $3\\text{ m}$. Di sekeliling kolam renang dibuat jalan selebar $2\\text{ m}$. Maka luas jalan tersebut adalah...",
+      "type": "text",
+      "correctAnswer": "124 m²",
+      "acceptedAnswers": ["124", "124 m2", "124 m²", "124 meter persegi"],
+      "explanation": "Misalkan lebar kolam $= l$, maka panjang kolam $= l + 3$:\n$$\\begin{aligned}\nl(l + 3) &= 180 \\\\\nl^2 + 3l - 180 &= 0 \\\\\n(l + 15)(l - 12) &= 0\n\\end{aligned}$$\nDipilih $l = 12\\text{ m}$, sehingga panjang kolam $= 12 + 3 = 15\\text{ m}$.\nDengan jalan selebar $2\\text{ m}$ di sekelilingnya:\n$$\\begin{aligned}\n\\text{Panjang luar} &= 15 + 2(2) = 19\\text{ m} \\\\\n\\text{Lebar luar} &= 12 + 2(2) = 16\\text{ m} \\\\\n\\text{Luas total area} &= 19 \\times 16 = 304\\text{ m}^2 \\\\\n\\text{Luas jalan} &= 304 - 180 = 124\\text{ m}^2\n\\end{aligned}$$"
+    }
+  ]
+}
